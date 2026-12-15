@@ -339,6 +339,7 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
 .jobs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.jobs li{border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start;background:var(--bg)}
 .jobs .co{font-size:13px;color:var(--mute)}.jobs h4{margin:0;font-size:17px;line-height:1.35}.jobs .fit{font-size:13px;font-weight:700;color:var(--c)}.jobs .why{font-size:14px;margin:0}.jobs .chips{margin:2px 0}.jobs .chips .pl{background:transparent}.jobs .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.jobs .act a,.jobs .act button{font-size:14px;min-height:40px;padding:8px 12px;border-radius:6px}.jobs .act a{border:1px solid var(--line);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
 .f-now{--c:var(--grnt)}.f-after{--c:var(--brick)}.f-later{--c:var(--ambt)}
+.akey{margin:4px 0 10px}.akey summary{font-size:15px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -475,6 +476,10 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
       <div class="lhead"><div><h3>최신 공고 찾기</h3><p class="small mute" style="margin:4px 0 0">Claude가 지금 웹을 검색해 국내 공고를 모으고, 이 계획 기준으로 언제 지원할 수 있는지 나눕니다.</p></div>
         <div class="lctl"><select id="jFocus" aria-label="찾을 직무"><option value="sw">로봇 SW 신입</option><option value="pai">로봇 학습·피지컬 AI</option><option value="data">로봇 데이터·플랫폼</option></select><button type="button" id="jGo">공고 찾기</button><button type="button" class="ghost" id="jStop" hidden>취소</button></div></div>
       <p class="small" id="jMsg" role="status"></p>
+      <details class="akey" id="jKeyBox" hidden><summary id="jKeySum">API 키 연결</summary>
+        <p class="small mute" style="margin:0 0 8px">claude.ai 밖(GitHub Pages 등)에서는 Anthropic API 키로 검색합니다. 키는 platform.claude.com의 API Keys에서 만들 수 있고, 이 브라우저에만 저장되어 Anthropic API로만 보냅니다. 공용 PC에서는 넣지 말고, 콘솔에서 월 사용 한도를 걸어 두세요. 검색 한 번에 보통 몇백 원이 듭니다.</p>
+        <form class="lctl" id="jKeyForm"><input type="password" id="jKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." aria-label="Anthropic API 키" style="flex:1 1 220px"><button type="submit">저장</button><button type="button" class="ghost" id="jKeyDel">키 지우기</button></form>
+      </details>
       <div class="jf" id="jFilter" hidden></div>
       <ul class="jobs" id="jList"></ul>
       <p class="small mute" id="jNote" hidden>검색 결과는 Claude가 웹에서 찾아 정리한 것이라 빠지거나 틀린 내용이 있을 수 있습니다. 지원 전에 공고 원문을 꼭 확인하세요.</p>
@@ -1202,7 +1207,7 @@ $('qAdd').addEventListener('submit', e => { e.preventDefault(); const v = $('qTe
 $('msForm').addEventListener('submit', e => { e.preventDefault(); const t = $('msT').value.trim(), d = $('msD').value; if (!t || !d) return;
   set('ms', 'm_'+Date.now(), {title:t, cat:$('msC').value, at:d}); $('msT').value=''; $('msD').value=''; });
 $('rediag').addEventListener('click', () => { $('setPop').hidden = true; set('settings', '', Object.assign({}, S.settings, {diag:null})); scrollTo({top:0}); });
-/* live job search: sample + webSearch */
+/* live job search: claude.ai sample(webSearch) or Anthropic API key (other hosts) */
 const FOCUS = {sw:'로봇 소프트웨어 엔지니어 신입 또는 경력 무관 (ROS 2, C++/Python, 로봇 제어·자율주행·매니퓰레이터)', pai:'로봇 학습·피지컬 AI 엔지니어 (모방학습, 강화학습, VLA, 로봇 파운데이션 모델)', data:'로봇 학습 데이터·평가·MLOps·플랫폼 엔지니어'};
 const FIT = {now:['지금 지원 가능','f-now'], after:['과정 수료 후 지원','f-after'], later:['경력 쌓은 뒤','f-later']};
 let jFit = 'all', jAbort = null;
@@ -1222,31 +1227,79 @@ function jobsRender(){
       '<div class="act">'+(okUrl(j.url) ? '<a href="'+esc(j.url)+'" target="_blank" rel="noopener">공고 원문 보기</a>' : '')+(dl && dd >= 0 ? '<button type="button" class="ghost" data-jadd="'+esc(J.list.indexOf(j))+'">마감일을 일정에 넣기</button>' : '')+'</div></li>'; }).join('')
     : '<li class="small mute">이 조건에 맞는 공고가 없습니다.</li>';
 }
-(async () => {
-  let sample = null, lim = null;
-  try{ sample = await claude.use('sample'); lim = sample && await sample.limits(); }catch(e){}
-  if (!sample || !lim || !lim.webSearch){ $('jGo').disabled = true; $('jMsg').textContent = '실시간 검색은 claude.ai 웹 버전에서만 됩니다.'+(UI.jobs ? ' 아래는 마지막으로 찾은 결과입니다.' : ''); return; }
-  if (UI.jobs) $('jMsg').textContent = '마지막 검색: '+new Date(UI.jobs.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+$('jFocus').querySelector('[value="'+UI.jobs.focus+'"]').textContent;
-  $('jGo').addEventListener('click', async () => {
-    const focus = $('jFocus').value; jAbort = new AbortController();
-    $('jGo').disabled = true; $('jStop').hidden = false; $('jMsg').textContent = '웹에서 공고를 찾는 중입니다. 1분쯤 걸릴 수 있습니다.';
-    const prompt = '오늘은 '+today()+'입니다. 웹 검색으로 지금 모집 중인 한국 채용 공고를 찾아 주세요.\n직무: '+FOCUS[focus]+'\n원티드, 사람인, 잡코리아, 로켓펀치, 리멤버와 회사 채용 페이지를 찾아보고, 마감이 지난 공고와 박사 전용 연구직은 빼 주세요. 최대 10개.\n\n'+
-      '지원자 계획: 주 15시간 독학 중. 2027년 6월 Physical AI 과정 수료 예정(ROS 2, SLAM·Nav2, MoveIt 2, 비전·LLM, 모방학습, 실물 로봇 미니 프로젝트). 2027년 하반기 C++, 모방학습 원리, 하이브리드 프로젝트. Python 개발 경험은 있으나 로봇·백엔드 실무 경력은 없음. 석사 없음.\n'+
-      'fit 기준: now = 경력 무관·신입이고 지금 기술로 지원 가능, after = 신입·주니어지만 ROS 2나 실물 로봇 경험이 필요해 과정 수료 뒤 지원, later = 경력 2년 이상이나 석사 이상 요구.\n\n'+
-      'JSON만 답하세요: {"jobs":[{"company":"회사","title":"공고 제목","location":"지역","career":"신입·경력 조건","deadline":"YYYY-MM-DD 또는 상시","must":["필수 기술"],"plus":["우대 기술"],"fit":"now|after|later","why":"이 지원자 기준 판단 한 문장, 존댓말","url":"공고 원문 https 주소"}]}\n검색에서 실제로 확인한 공고만 넣고, url은 검색 결과에 나온 그 공고 주소를 그대로 쓰세요.';
-    try{
-      const r = await sample.json(prompt, {webSearch:true, signal:jAbort.signal, modelTier:'default'});
-      const list = (r && Array.isArray(r.jobs) ? r.jobs : []).filter(j => j && j.title).slice(0, 12);
-      const ord = {now:0, after:1, later:2};
-      list.sort((a,b) => (ord[a.fit]??3)-(ord[b.fit]??3) || String(a.deadline).localeCompare(String(b.deadline)));
-      UI.jobs = {at:Date.now(), focus, list}; uiSave(); jFit = 'all'; jobsRender();
-      $('jMsg').textContent = list.length ? '공고 '+list.length+'개를 찾았습니다. 지원할 수 있는 시점별로 나눴습니다.' : '조건에 맞는 공고를 찾지 못했습니다. 다른 직무로 찾아보세요.';
-    }catch(e){
-      $('jMsg').textContent = e && e.name === 'AbortError' || jAbort.signal.aborted ? '검색을 취소했습니다.' : e && e.code === 'rate_limited' ? '지금은 검색 한도에 걸렸습니다. 잠시 뒤 다시 눌러 주세요.' : e && e.code === 'not_granted' ? 'Claude 사용 허락이 없어 검색하지 못했습니다.' : '검색에 실패했습니다. 잠시 뒤 다시 시도해 주세요.';
-    }finally{ $('jGo').disabled = false; $('jStop').hidden = true; jAbort = null; }
-  });
-  $('jStop').addEventListener('click', () => { if (jAbort) jAbort.abort(); });
-})();
+const AK = 'robo-roadmap-apikey';
+const getKey = () => { try{ return localStorage.getItem(AK) || ''; }catch(e){ return ''; } };
+let jSample = null;
+function jPrompt(focus){
+  return '오늘은 '+today()+'입니다. 웹 검색으로 지금 모집 중인 한국 채용 공고를 찾아 주세요.\n직무: '+FOCUS[focus]+'\n원티드, 사람인, 잡코리아, 로켓펀치, 리멤버와 회사 채용 페이지를 찾아보고, 마감이 지난 공고와 박사 전용 연구직은 빼 주세요. 최대 10개.\n\n'+
+    '지원자 계획: 주 15시간 독학 중. 2027년 6월 Physical AI 과정 수료 예정(ROS 2, SLAM·Nav2, MoveIt 2, 비전·LLM, 모방학습, 실물 로봇 미니 프로젝트). 2027년 하반기 C++, 모방학습 원리, 하이브리드 프로젝트. Python 개발 경험은 있으나 로봇·백엔드 실무 경력은 없음. 석사 없음.\n'+
+    'fit 기준: now = 경력 무관·신입이고 지금 기술로 지원 가능, after = 신입·주니어지만 ROS 2나 실물 로봇 경험이 필요해 과정 수료 뒤 지원, later = 경력 2년 이상이나 석사 이상 요구.\n\n'+
+    '다른 말 없이 JSON 하나만 답하세요: {"jobs":[{"company":"회사","title":"공고 제목","location":"지역","career":"신입·경력 조건","deadline":"YYYY-MM-DD 또는 상시","must":["필수 기술"],"plus":["우대 기술"],"fit":"now|after|later","why":"이 지원자 기준 판단 한 문장, 존댓말","url":"공고 원문 https 주소"}]}\n검색에서 실제로 확인한 공고만 넣고, url은 검색 결과에 나온 그 공고 주소를 그대로 쓰세요.';
+}
+async function apiSearch(prompt, signal){
+  const key = getKey(); if (!key) throw {code:'no_key'};
+  const messages = [{role:'user', content:prompt}]; let container, r;
+  for (let n = 0; n < 5; n++){
+    const body = {model:'claude-opus-5-5', max_tokens:16000, output_config:{effort:'medium'}, fallbacks:'default',
+      tools:[{type:'web_search_20260318', name:'web_search', max_uses:8, user_location:{type:'approximate', country:'KR', timezone:'Asia/Seoul'}}], messages};
+    if (container) body.container = container;
+    const res = await fetch('https://api.anthropic.com/v1/messages', {method:'POST', signal, body:JSON.stringify(body), headers:{
+      'content-type':'application/json', 'x-api-key':key, 'anthropic-version':'2023-06-01',
+      'anthropic-beta':'server-side-fallback-2026-07-01', 'anthropic-dangerous-direct-browser-access':'true'}});
+    r = await res.json().catch(() => ({}));
+    if (!res.ok) throw {status:res.status, message:(r.error && r.error.message) || ''};
+    if (r.container && r.container.id) container = r.container.id;
+    if (r.stop_reason !== 'pause_turn') break;
+    messages.push({role:'assistant', content:r.content});
+  }
+  if (r.stop_reason === 'refusal') throw {code:'refusal'};
+  if (r.stop_reason === 'pause_turn') throw {code:'paused'};
+  const text = (r.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  if (a < 0 || b < a) throw {code:'parse'};
+  return JSON.parse(text.slice(a, b+1));
+}
+function jMode(){
+  const k = !!getKey();
+  if (jSample){ $('jKeyBox').hidden = true; $('jGo').disabled = false; return; }
+  $('jKeyBox').hidden = false; $('jKeySum').textContent = k ? 'API 키 연결됨 · 바꾸기' : 'API 키 연결';
+  $('jGo').disabled = !k; if (!k) $('jKeyBox').open = true;
+  if (!k && !UI.jobs) $('jMsg').textContent = '검색하려면 아래에 Anthropic API 키를 넣어 주세요.';
+}
+if (UI.jobs) $('jMsg').textContent = '마지막 검색: '+new Date(UI.jobs.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+(($('jFocus').querySelector('[value="'+UI.jobs.focus+'"]')||{}).textContent||'');
+if (typeof claude === 'undefined') jMode(); else { $('jGo').disabled = true;
+  (async () => { try{ const sm = await claude.use('sample'), lim = sm && await sm.limits(); if (sm && lim && lim.webSearch) jSample = sm; }catch(e){} jMode(); })(); }
+$('jKeyForm').addEventListener('submit', e => { e.preventDefault(); const v = $('jKey').value.trim(); if (!v) return;
+  try{ localStorage.setItem(AK, v); }catch(err){} $('jKey').value = ''; $('jKeyBox').open = false; jMode(); $('jMsg').textContent = 'API 키를 이 브라우저에 저장했습니다. 이제 공고를 찾을 수 있습니다.'; });
+$('jKeyDel').addEventListener('click', () => { try{ localStorage.removeItem(AK); }catch(err){} jMode(); $('jMsg').textContent = 'API 키를 지웠습니다.'; });
+$('jGo').addEventListener('click', async () => {
+  const focus = $('jFocus').value; jAbort = new AbortController();
+  $('jGo').disabled = true; $('jStop').hidden = false; $('jMsg').textContent = '웹에서 공고를 찾는 중입니다. 1~2분쯤 걸릴 수 있습니다.';
+  try{
+    const prompt = jPrompt(focus);
+    const r = jSample ? await jSample.json(prompt, {webSearch:true, signal:jAbort.signal, modelTier:'default'}) : await apiSearch(prompt, jAbort.signal);
+    const list = (r && Array.isArray(r.jobs) ? r.jobs : []).filter(j => j && j.title).slice(0, 12);
+    const ord = {now:0, after:1, later:2};
+    list.sort((a,b) => (ord[a.fit]??3)-(ord[b.fit]??3) || String(a.deadline).localeCompare(String(b.deadline)));
+    UI.jobs = {at:Date.now(), focus, list}; uiSave(); jFit = 'all'; jobsRender();
+    $('jMsg').textContent = list.length ? '공고 '+list.length+'개를 찾았습니다. 지원할 수 있는 시점별로 나눴습니다.' : '조건에 맞는 공고를 찾지 못했습니다. 다른 직무로 찾아보세요.';
+  }catch(e){
+    const c = e && (e.code || e.status);
+    $('jMsg').textContent = (e && e.name === 'AbortError') || (jAbort && jAbort.signal.aborted) ? '검색을 취소했습니다.'
+      : c === 401 ? 'API 키가 맞지 않습니다. 키를 다시 넣어 주세요.'
+      : c === 403 ? '이 API 키로는 웹 검색을 쓸 수 없습니다. 콘솔에서 웹 검색이 켜져 있는지 확인해 주세요.'
+      : c === 429 || c === 'rate_limited' ? '지금은 사용 한도에 걸렸습니다. 잠시 뒤 다시 눌러 주세요.'
+      : c === 529 || (c >= 500) ? 'Anthropic 서버가 바쁩니다. 잠시 뒤 다시 시도해 주세요.'
+      : c === 400 ? '요청이 거절됐습니다: '+(e.message || '알 수 없는 이유')
+      : c === 'not_granted' ? 'Claude 사용 허락이 없어 검색하지 못했습니다.'
+      : c === 'refusal' ? 'Claude가 이 요청에 답하지 않았습니다. 다시 시도해 주세요.'
+      : c === 'parse' || e instanceof SyntaxError ? '검색은 했지만 결과를 읽지 못했습니다. 다시 눌러 주세요.'
+      : c === 'no_key' ? '먼저 API 키를 넣어 주세요.'
+      : '검색에 실패했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+    if (c === 401 && !jSample) $('jKeyBox').open = true;
+  }finally{ $('jStop').hidden = true; jAbort = null; jMode(); }
+});
+$('jStop').addEventListener('click', () => { if (jAbort) jAbort.abort(); });
 $('jFilter').addEventListener('click', e => { const b = e.target.closest('[data-jfit]'); if (b){ jFit = b.dataset.jfit; jobsRender(); } });
 $('jList').addEventListener('click', e => { const b = e.target.closest('[data-jadd]'); if (!b) return; const j = UI.jobs.list[+b.dataset.jadd]; if (!j) return;
   const k = 'm_'+Date.now(); set('ms', k, {title:(j.company+' '+j.title).slice(0,80), cat:'서류', at:j.deadline+'T18:00'}); b.disabled = true; b.textContent = '일정에 넣었습니다';
