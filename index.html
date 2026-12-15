@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>로보틱스 엔지니어 로드맵</title>
-<meta name="claude:search" content="RoboPath: 로보틱스·피지컬 AI 반전공자 취업 대시보드. 오늘 최우선 과제와 세부 체크리스트, 우선순위 대기열, 역량 병목(Skill Gap), D-7 채용 일정을 한 화면에 보여 줍니다. 피지컬 AI·로봇 학습 엔지니어가 되기 위한 12개월 학습 대시보드입니다. 채용공고 요구 기술을 비교한 직무 분석이 있고, 월 달력에서 주차와 단계를 보며 할 일을 체크하고, 공부 시간을 기록하고, 단계별 커리큘럼과 자료, 로봇팔 장비 가이드를 봅니다. 간트 차트 같은 타임라인과 체크리스트가 있는 학습 플래너이자 일정 관리 도구입니다.">
+<meta name="claude:search" content="RoboPath: 로보틱스·피지컬 AI 반전공자 취업 대시보드. 오늘 최우선 과제와 세부 체크리스트, 우선순위 대기열, 역량 병목(Skill Gap), D-7 채용 일정을 한 화면에 보여 줍니다. 피지컬 AI·로봇 SW 엔지니어가 되기 위한 12개월 학습 대시보드로, 사전 준비 → 재직자 과정(ROS 2·MoveIt 2·실물 로봇) → 자습(C++·모방학습·하이브리드) 순서입니다. 채용공고 요구 기술을 비교한 직무 분석이 있고, 월 달력에서 주차와 단계를 보며 할 일을 체크하고, 공부 시간을 기록하고, 단계별 커리큘럼과 자료, 로봇팔 장비 가이드를 봅니다. 간트 차트 같은 타임라인과 체크리스트가 있는 학습 플래너이자 일정 관리 도구입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -357,10 +357,10 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
   <div class="pop" id="setPop" hidden>
     <label for="start">시작일<input type="date" id="start"></label>
     <label for="hours">주당 공부 시간<select id="hours">
-      <option value="10">10시간 · 약 12개월</option>
-      <option value="15">15시간 · 약 8개월</option>
-      <option value="20">20시간 · 약 6개월</option>
-      <option value="40">40시간 · 약 3개월</option>
+      <option value="10">10시간 · 약 15개월</option>
+      <option value="15">15시간 · 약 12개월</option>
+      <option value="20">20시간 · 약 10개월</option>
+      <option value="40">40시간 · 약 8개월</option>
     </select></label>
     <button class="ghost" type="button" id="rediag">역량 진단 다시 하기</button>
     <p class="sync" id="sync2"></p>
@@ -451,19 +451,19 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
 <section class="band" id="stepsSec">
   <div class="wrap">
     <h2>단계별 목표</h2>
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="mute small" style="flex:1">카드를 누르면 그 단계 커리큘럼이 열립니다.</span><button class="ghost sm" type="button" id="stepsAll" aria-expanded="false">전체 10단계 보기</button></div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="mute small" style="flex:1">카드를 누르면 그 단계 커리큘럼이 열립니다.</span><button class="ghost sm" type="button" id="stepsAll" aria-expanded="false">전체 단계 보기</button></div>
     <div class="steps short" id="steps" style="margin-top:14px"></div>
   </div>
 </section>
 
 <section class="band" id="jobs">
   <div class="wrap">
-    <h2>직무 분석: 1차 목표는 데이터·평가·플랫폼 쪽입니다</h2>
-    <p>엔비디아, 테슬라, Figure, Physical Intelligence, Boston Dynamics, 레인보우로보틱스, 두산로보틱스, 네이버랩스 공고(2026년 12월 검색)를 비교했습니다. 연구직은 대부분 박사·논문을 요구해서 12개월 독학으로는 닿기 어렵습니다. 반면 <b>데이터 파이프라인, 학습·평가 인프라, 로봇 플랫폼 SW</b> 직무는 소프트웨어 실력과 로봇 학습 이해를 함께 보는데, 이건 지금 경력과 바로 이어집니다.</p>
+    <h2>직무 분석: 1차 목표는 국내 로봇 SW 엔지니어 신입입니다</h2>
+    <p>엔비디아, 테슬라, Figure, Physical Intelligence, Boston Dynamics, 레인보우로보틱스, 두산로보틱스, 네이버랩스 공고(2026년 12월 검색)를 비교했습니다. 연구직은 대부분 박사·논문을 요구해서 12개월 독학으로는 닿기 어렵습니다. 반면 국내 <b>로봇 SW 엔지니어 신입</b> 공고는 학위보다 ROS 2, C++/Python, Linux, 실물 로봇 개발 경험을 봅니다. 석사 없이 들어갈 수 있는 현실적인 입구라서 1차 목표로 잡고, 실물 경력을 쌓은 뒤 로봇 학습 엔지니어로 옮깁니다.</p>
     <div class="tracks">
-      <div class="trk on"><b>1차 목표 · 12개월</b><h3>로봇 학습 데이터·평가·플랫폼 엔지니어</h3><p class="small">데이터 수집·품질 검사, 학습 파이프라인, 성공률 평가 하네스, MLOps. Python 백엔드 + ROS 2 + LeRobot.</p><p class="small mute">예: 레인보우로보틱스 로봇 AI 플랫폼 SW, Physical Intelligence 데이터 품질 SW, Boston Dynamics Atlas ML 인프라</p></div>
+      <div class="trk on"><b>1차 목표 · 12개월</b><h3>로봇 SW 엔지니어 (신입)</h3><p class="small">ROS 2, C++/Python, Linux, MoveIt 2, 실물 로봇 개발. 모방학습과 하이브리드 프로젝트로 로봇 학습 이해를 더합니다.</p><p class="small mute">예: 로보티즈 휴머노이드 시스템 SW, 두산로보틱스 ROS 엔지니어, 네이버랩스 로봇 SW, 자율주행 로봇 스타트업</p></div>
       <div class="trk"><b>2차 목표 · 1차 직무에서 2~3년</b><h3>로봇 학습 엔지니어</h3><p class="small">모방학습·강화학습 정책을 학습시켜 실물에 배포. 실물 배포 경험과 C++가 필수입니다.</p><p class="small mute">예: 테슬라 Optimus Manipulation, Figure Helix AI Engineer</p></div>
-      <div class="trk"><b>대안</b><h3>로봇 SW·런타임 엔지니어</h3><p class="small">C++, ROS 2, Linux, 실시간 시스템. 학습보다 로봇 소프트웨어 쪽입니다.</p><p class="small mute">예: 네이버랩스 로봇 SW, Physical Intelligence Robotics SW</p></div>
+      <div class="trk"><b>대안</b><h3>로봇 학습 데이터·평가·플랫폼 엔지니어</h3><p class="small">데이터 수집·품질 검사, 학습 파이프라인, 평가 하네스. 백엔드 실무 경력을 요구하는 공고가 많아 지금은 대안으로 둡니다.</p><p class="small mute">예: 레인보우로보틱스 로봇 AI 플랫폼 SW, Physical Intelligence 데이터 품질 SW</p></div>
       <div class="trk"><b>지금은 제외</b><h3>연구 과학자</h3><p class="small">박사 학위와 RSS·CoRL·ICRA 논문을 요구합니다. 대학원 진학을 정할 때 다시 봅니다.</p><p class="small mute">예: 엔비디아 GEAR·Isaac 연구직, BD 강화학습 연구직</p></div>
     </div>
     <h3 style="margin-top:28px">공고별 요구 기술</h3>
@@ -476,7 +476,7 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
       <div>
         <h3>공고와 인터뷰에서 반복되는 것</h3>
         <ul class="res">
-          <li><b>Python + C++ 둘 다.</b> 정책을 실물에 배포하는 직무(테슬라, Figure, BD, 두산)는 C++까지 요구합니다. 그래서 3단계를 C++에 씁니다.</li>
+          <li><b>Python + C++ 둘 다.</b> 정책을 실물에 배포하는 직무(테슬라, Figure, BD, 두산)는 C++까지 요구합니다. 그래서 과정 수료 후 5단계를 C++에 씁니다.</li>
           <li><b>실물 로봇 배포 경험.</b> 시뮬레이션만 한 지원자는 "실물로 옮길 때 무엇이 깨지나"를 집중적으로 질문받는다고 합니다.</li>
           <li><b>데이터셋을 처음부터 끝까지 직접 만들어 본 경험.</b> 나쁜 데이터가 어떤지 알아야 한다는 조언이 반복됩니다.</li>
           <li><b>스택 중 한 곳을 깊게.</b> 데이터 수집, 모방학습, 강화학습, 평가 중 하나를 골라 트레이드오프를 설명할 수 있어야 합니다.</li>
@@ -487,7 +487,8 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
         <h3>국내 시장</h3>
         <ul class="res">
           <li>두산로보틱스 연구 직무는 석사 이상을 요구하는 경우가 많습니다.</li>
-          <li>레인보우로보틱스 로봇 AI 플랫폼 SW 공고는 Python 백엔드 경력 3년을 요구하고, MLOps·ROS 2·Isaac Sim·LeRobot을 우대합니다. 지금 경력과 가장 가깝습니다.</li>
+          <li>레인보우로보틱스 로봇 AI 플랫폼 SW 공고는 Python 백엔드 경력 3년을 요구하고, MLOps·ROS 2·Isaac Sim·LeRobot을 우대합니다. 백엔드 경력 요구가 있어 지금은 대안으로 둡니다.</li>
+          <li>로보티즈, 모빌에이트 같은 국내 신입 공고는 ROS 2와 C++/Python 개발 경험을 요구하고, 학위 조건이 없는 경우가 있습니다.</li>
           <li>현대차는 피지컬 AI 박사급 채용에서 Isaac Sim 경험을 우대한다고 보도됐습니다.</li>
           <li>피지컬 AI 전문 인력이 부족하다는 응답이 58.2%라는 업계 조사 보도가 있습니다.</li>
         </ul>
@@ -511,7 +512,7 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
 <section class="band" id="curriculum">
   <div class="wrap">
     <h2>커리큘럼</h2>
-    <p class="mute">10단계, 단계마다 직접 만든 결과물로 끝납니다. 결과물은 그대로 포트폴리오가 됩니다.</p>
+    <p class="mute">9단계, 단계마다 직접 만든 결과물로 끝납니다. 결과물은 그대로 포트폴리오가 됩니다.</p>
     <div id="phases"></div>
   </div>
 </section>
@@ -533,18 +534,18 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
 
 <section class="band" id="gear">
   <div class="wrap">
-    <h2>장비: 부품을 모아 SO-101을 직접 조립합니다</h2>
-    <p>M1 맥북에어로 시뮬레이션, 원격조종, 데이터 수집, 작은 정책 실행까지 할 수 있습니다. 무거운 학습만 클라우드 GPU에 맡깁니다. 로봇팔은 오픈소스 SO-101을 부품으로 모아 조립합니다. 조립하면서 모터, 통신, 전원을 직접 다뤄 보는 것 자체가 하드웨어 경험이 됩니다. 20주차부터 나눠 사서 37주차에 조립을 시작합니다.</p>
+    <h2>장비: 과정 장비로 먼저 배우고, SO-101은 수료 후 정합니다</h2>
+    <p>M1 맥북에어로 시뮬레이션, 원격조종, 데이터 수집, 작은 정책 실행까지 할 수 있습니다. 무거운 학습만 클라우드 GPU에 맡깁니다. 로봇팔은 오픈소스 SO-101을 부품으로 모아 조립합니다. 조립하면서 모터, 통신, 전원을 직접 다뤄 보는 것 자체가 하드웨어 경험이 됩니다. 과정(6~24주차)에서는 강의장의 두산 로봇팔, OMX, 자율주행 로봇을 쓰므로, SO-101은 24주차 수료 시점에 하이브리드 프로젝트(39주차~)에 필요한지 보고 정합니다. 사기로 하면 25주차에 주문합니다.</p>
     <div class="scroll" style="display:block">
     <table class="stack">
       <thead><tr><th>부품</th><th>내용</th><th>대략 가격</th><th>구매 시기</th><th>메모</th></tr></thead>
       <tbody>
-        <tr><td>서보 모터</td><td>Feetech STS3215 × 12 (팔 하나에 6개, 리더·팔로워 2대)</td><td>약 25~40만원</td><td>22주차</td><td>가장 비싸고 배송이 오래 걸리니 먼저 삽니다. 리더 팔은 기어비가 다른 모델을 섞기도 하니 부품표를 그대로 따르세요.</td></tr>
-        <tr><td>3D 출력 부품</td><td>SO-101 STL 파일 (저장소에 공개)</td><td>출력 대행 약 5~15만원</td><td>28주차</td><td>프린터가 없으면 출력 대행 서비스를 씁니다. PLA로 충분합니다.</td></tr>
-        <tr><td>제어보드·전원</td><td>버스 서보 어댑터 보드 × 2, 전원 어댑터 × 2</td><td>약 3~6만원</td><td>28주차</td><td>모터 전압에 맞는 전원을 고르세요.</td></tr>
-        <tr><td>카메라·허브</td><td>USB 웹캠 2대, 전원 공급형 USB-C 허브</td><td>약 7~15만원</td><td>39주차</td><td>720p 30fps면 충분합니다.</td></tr>
-        <tr><td>공구·나사</td><td>육각렌치, 드라이버, M2·M3 나사, 클램프</td><td>약 2~4만원</td><td>39주차</td><td>책상에 팔을 고정할 클램프가 꼭 필요합니다.</td></tr>
-        <tr><td>학습용 GPU</td><td>Google Colab 또는 시간제 클라우드 GPU</td><td>월 약 1~5만원</td><td>24주차부터</td><td>M1 에어는 팬이 없어 장시간 학습에 맞지 않습니다.</td></tr>
+        <tr><td>서보 모터</td><td>Feetech STS3215 × 12 (팔 하나에 6개, 리더·팔로워 2대)</td><td>약 25~40만원</td><td>25주차 (구매 시)</td><td>가장 비싸고 배송이 오래 걸리니 먼저 삽니다. 리더 팔은 기어비가 다른 모델을 섞기도 하니 부품표를 그대로 따르세요.</td></tr>
+        <tr><td>3D 출력 부품</td><td>SO-101 STL 파일 (저장소에 공개)</td><td>출력 대행 약 5~15만원</td><td>25주차</td><td>프린터가 없으면 출력 대행 서비스를 씁니다. PLA로 충분합니다.</td></tr>
+        <tr><td>제어보드·전원</td><td>버스 서보 어댑터 보드 × 2, 전원 어댑터 × 2</td><td>약 3~6만원</td><td>25주차</td><td>모터 전압에 맞는 전원을 고르세요.</td></tr>
+        <tr><td>카메라·허브</td><td>USB 웹캠 2대, 전원 공급형 USB-C 허브</td><td>약 7~15만원</td><td>25주차</td><td>720p 30fps면 충분합니다.</td></tr>
+        <tr><td>공구·나사</td><td>육각렌치, 드라이버, M2·M3 나사, 클램프</td><td>약 2~4만원</td><td>25주차</td><td>책상에 팔을 고정할 클램프가 꼭 필요합니다.</td></tr>
+        <tr><td>학습용 GPU</td><td>Google Colab 또는 시간제 클라우드 GPU</td><td>월 약 1~5만원</td><td>30주차부터</td><td>M1 에어는 팬이 없어 장시간 학습에 맞지 않습니다.</td></tr>
       </tbody>
     </table>
     </div>
@@ -556,9 +557,9 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
   <div class="wrap cols">
     <div>
       <h2>지금 수준에서 출발합니다</h2>
-      <p>Python, FastAPI, LLM 앱, pytest, CI, AWS Lambda로 만든 프로젝트가 7개 있습니다. AI 결과를 여러 번 돌려 편차를 재고 코드로 다시 검증해 온 습관은, 로봇 정책을 시드별 성공률로 평가하는 일과 같은 종류의 일입니다. 1차 목표를 데이터·평가·플랫폼 쪽으로 잡은 이유입니다.</p>
-      <p>Python과 백엔드는 예전에 썼지만 지금은 거의 잊은 상태라서, 0단계 2주를 Python 복습에 쓰고 백엔드(SQL·FastAPI·CI)는 6단계 평가 서비스와 8단계 데이터 파이프라인을 만들면서 다시 익힙니다. AI가 짠 코드는 한 줄씩 설명할 수 있을 때만 커밋합니다.</p>
-      <p>수학은 기본과 탄탄 사이라서 2단계를 복습 위주로 짰습니다. C++은 C를 흐릿하게 기억하는 상태에서 시작하므로 3단계 전체를 씁니다. ROS 2와 실물 로봇은 처음입니다.</p>
+      <p>Python, FastAPI, LLM 앱, pytest, CI, AWS Lambda로 만든 프로젝트가 7개 있습니다. AI 결과를 여러 번 돌려 편차를 재고 코드로 다시 검증해 온 습관은, 로봇 정책을 시드별 성공률로 평가하는 일과 같은 종류의 일입니다. 이 습관은 모든 프로젝트에서 성공률·지연·비용을 숫자로 남기는 원칙으로 이어집니다.</p>
+      <p>백엔드 실무 경력은 없어서, 백엔드를 요구하는 데이터·플랫폼 직무 대신 국내 로봇 SW 신입을 1차 목표로 잡았습니다. 리눅스, ROS 2, MoveIt 2, 실물 로봇은 과정(1~4단계)에서 익힙니다. AI가 짠 코드는 한 줄씩 설명할 수 있을 때만 커밋합니다.</p>
+      <p>수학은 기본과 탄탄 사이인데 과정에서 다루지 않으므로, 과정 전 0단계에서 FK/IK와 야코비안까지 다집니다. C++은 C를 흐릿하게 기억하는 상태라서 수료 후 5단계에서 내 IK를 옮기며 익힙니다. ROS 2와 실물 로봇은 처음입니다.</p>
     </div>
     <div>
       <h3>현재 수준 (100 = 1차 목표 직무 수준)</h3>
@@ -571,51 +572,143 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
 
 <script>
 {
-const BASE = 50, BASEH = 10;
+const BASE = 50, BASEH = 15, FIX = 24; /* 1~24주(사전 준비·과정)는 달력에 고정, 25주부터 주당 시간에 따라 늘고 줄어듭니다 */
 const P = [
- {id:'rp',name:'0. Python 다시 익히기',s:1,e:2,goal:'문법을 외우기보다, AI가 짠 코드를 한 줄씩 읽고 맞는지 판단할 수 있는 수준까지 Python 감각을 되찾습니다.',topics:['자료구조·함수·클래스','가상환경(uv)','NumPy 배열','에러 메시지 읽기','디버거','pytest','AI와 짝 코딩 규칙'],
-  res:[['Python 공식 튜토리얼 (한국어)','https://docs.python.org/ko/3/tutorial/'],['NumPy 입문','https://numpy.org/doc/stable/user/absolute_beginners.html'],['pytest 시작하기','https://docs.pytest.org/en/stable/getting-started.html']],
-  out:'작은 CLI 도구 하나 (예: 공부 기록 CSV를 읽어 주간 합계를 내는 스크립트) + pytest 테스트 + "AI가 짠 줄은 설명할 수 있을 때만 커밋" 규칙으로 쌓은 커밋 기록',
-  t:[[1,'Python 공식 튜토리얼 3~5장: 변수, 리스트·딕셔너리, 반복문, 함수를 직접 쳐 보며 복습'],[1,'클래스와 모듈, uv 가상환경 다시 만들기, VS Code 디버거로 한 줄씩 실행해 보기'],[2,'NumPy 배열: shape, 인덱싱, 브로드캐스팅을 작은 예제로 확인'],[2,'공부 기록 CSV 요약 CLI를 AI와 같이 짜고, 모든 줄을 설명할 수 있을 때만 커밋 + pytest 3개']]},
- {id:'r0',name:'1. 준비·직무 분석',s:3,e:5,goal:'맥 개발 환경과 시뮬레이터를 세팅하고, 채용공고 20개를 직접 모아 목표 직무를 확정합니다.',topics:['uv 환경','Git','MuJoCo 설치','JD 수집·분석','LeRobot 훑어보기'],
-  res:[['MuJoCo 문서','https://mujoco.readthedocs.io'],['LeRobot 저장소','https://github.com/huggingface/lerobot'],['Physical AI Jobs (공고 모음)','https://physicalaijobs.co/physical-ai-jobs']],
-  out:'채용공고 20개 요구 기술 표 + 내 목표 직무 한 문단 + MuJoCo 실행 스크린샷',
-  t:[[3,'Python 가상환경(uv) + VS Code + Git 정리, 공부용 비공개 저장소 만들기'],[3,'MuJoCo 설치하고 예제 모델 띄워 보기'],[4,'국내외 로봇 학습·플랫폼 공고 20개 모아 요구 기술 표 만들기 (아래 직무 분석 표에서 시작)'],[4,'Sequoia Training Data의 Jim Fan 인터뷰 듣고 로봇 데이터 전략 3가지 정리'],[5,'LeRobot README와 예제 노트북 훑고, 전체 흐름(수집→학습→평가)을 그림으로 정리'],[5,'목표 직무 확정: 1차 목표와 2차 목표를 한 문단으로 쓰기']]},
- {id:'r1',name:'2. 로봇 수학 복습',s:6,e:11,goal:'아는 개념을 다시 손으로 풀면서, 좌표계·회전·기구학·야코비안을 코드로 옮깁니다.',topics:['선형대수 복습','확률 복습','회전행렬·쿼터니언','동차변환','FK·IK','야코비안'],
-  res:[['3Blue1Brown 선형대수의 본질','https://www.3blue1brown.com/topics/linear-algebra'],['Modern Robotics (Coursera)','https://www.coursera.org/specializations/modernrobotics'],['Modern Robotics 책·영상 (무료)','https://hades.mech.northwestern.edu/index.php/Modern_Robotics']],
-  out:'NumPy로 만든 6축 팔 FK/IK 라이브러리 + MuJoCo 시각화 + pytest',
-  t:[[6,'3Blue1Brown 선형대수 복습하며 손으로 예제 풀기 (고유값·특이값분해까지)'],[7,'확률 복습: 가우시안, 베이즈, 기대값·분산, 최대우도'],[8,'Modern Robotics 2~3장: 강체 운동, 회전행렬·쿼터니언 변환 함수 구현'],[9,'Modern Robotics 4장: 순기구학, 2링크 팔 FK 구현 + 테스트'],[10,'Modern Robotics 5~6장: 야코비안, 수치적 역기구학 구현'],[11,'6축 팔 FK/IK를 MuJoCo 모델에 붙여 목표점 따라가기']]},
- {id:'r2',name:'3. C++·Linux',s:12,e:17,goal:'C 기억을 발판으로 모던 C++과 빌드 도구를 익히고, 2단계 코드를 C++로 다시 씁니다. 공고 대부분이 Python과 함께 C++을 요구합니다.',topics:['C 복습→C++','포인터·참조·RAII','STL','CMake','Eigen','pybind11','Linux·Docker'],
-  res:[['learncpp.com','https://www.learncpp.com'],['Eigen 문서','https://eigen.tuxfamily.org/dox/'],['pybind11','https://pybind11.readthedocs.io']],
-  out:'C++/Eigen으로 다시 쓴 FK/IK + pybind11로 Python에서 호출 + 속도 비교표',
-  t:[[12,'learncpp 1~8장: 타입, 함수, 참조·포인터 (C와 다른 점 정리)'],[13,'클래스, RAII, 스마트 포인터, STL 컨테이너'],[14,'CMake로 빌드하는 작은 프로젝트 + GoogleTest'],[15,'Eigen으로 회전·동차변환 구현'],[16,'FK/IK를 C++로 옮기고 pybind11로 Python에서 호출, NumPy판과 속도 비교'],[17,'Linux 명령어·Docker 기초, 로봇 개발 컨테이너 만들기']]},
- {id:'r3',name:'4. ROS 2·시뮬레이션',s:18,e:23,goal:'제어 기초와 ROS 2를 익히고, 시뮬레이터 안에서 로봇을 원하는 대로 움직입니다.',topics:['PID·PD 제어','궤적 생성','ROS 2 노드·토픽','URDF','MuJoCo API','Gymnasium','Isaac Lab 맛보기'],
-  res:[['ROS 2 Jazzy 튜토리얼','https://docs.ros.org/en/jazzy/Tutorials.html'],['Gymnasium','https://gymnasium.farama.org'],['MIT Underactuated Robotics','https://underactuated.mit.edu']],
-  out:'ROS 2 노드로 MuJoCo 팔을 PD 제어하는 데모 영상 + 직접 만든 Gymnasium reach 환경',
-  t:[[18,'PID 제어 이론, 1자유도 진자 PD 제어 시뮬레이션'],[19,'ROS 2 개념 (노드, 토픽, 서비스, 런치), 맥에서는 Docker로 실습'],[20,'URDF로 팔 모델 만들고 RViz로 보기'],[21,'MuJoCo 팔 관절 PD 제어 + 궤적 보간을 ROS 2 노드로 감싸기'],[22,'나만의 Gymnasium reach 환경 만들기 (보상 함수 설계)'],[22,'로봇팔 부품 구매 시작: SO-101 부품표(BOM) 확인, 서보 모터부터 주문'],[23,'클라우드 GPU에서 Isaac Lab 예제 한 번 돌려 보기 (공고 우대사항)']]},
- {id:'r4',name:'5. 딥러닝 기초',s:24,e:28,goal:'PyTorch로 학습 루프를 직접 짜고, 트랜스포머 구조를 이해합니다.',topics:['PyTorch 학습 루프','CNN·ResNet','트랜스포머','MPS·클라우드 GPU','실험 기록'],
-  res:[['PyTorch 튜토리얼','https://pytorch.org/tutorials/'],['Karpathy, Neural Networks: Zero to Hero','https://karpathy.ai/zero-to-hero.html'],['Hugging Face LLM 강좌','https://huggingface.co/learn/llm-course']],
-  out:'직접 짠 학습 루프로 이미지 분류기와 작은 GPT 학습, 실험 기록 보고서',
-  t:[[24,'PyTorch 기본: 텐서, autograd, Dataset/DataLoader, 학습 루프'],[25,'CNN 이미지 분류 학습 (맥 MPS vs 클라우드 GPU 속도 비교)'],[26,'Karpathy 영상 따라 작은 트랜스포머 구현'],[27,'Weights & Biases로 실험 기록, 하이퍼파라미터 비교'],[28,'3D 출력 서비스에 SO-101 부품 출력 맡기기, 제어보드·전원 구매']]},
- {id:'r5',name:'6. 모방학습 (시뮬)',s:29,e:34,goal:'공개 데이터셋과 시뮬레이션으로 행동 복제 정책을 학습시키고, 성공률로 평가합니다. 면접에서 가장 많이 묻는 부분입니다.',topics:['Behavior Cloning','DAgger','ACT','Diffusion Policy','LeRobot 데이터셋','오프라인 vs 온라인 성능'],
-  res:[['LeRobot 문서','https://huggingface.co/docs/lerobot'],['ACT / ALOHA','https://tonyzhaozhao.github.io/aloha/'],['Diffusion Policy','https://diffusion-policy.cs.columbia.edu']],
-  out:'LeRobot 시뮬 태스크에서 ACT와 Diffusion Policy 학습, 시드별 성공률 비교 + 결과를 DB에 쌓고 API로 조회하는 평가 서비스 (FastAPI)',
-  t:[[29,'Behavior Cloning과 DAgger 원리, 분포 이동(distribution shift) 정리'],[30,'LeRobot 공개 데이터셋 구조 분석 (프레임, 액션, 메타데이터)'],[31,'ACT 논문 읽고 시뮬 태스크에서 학습'],[32,'Diffusion Policy로 같은 태스크 학습해서 비교'],[33,'평가 하네스 만들기: 시드 N개 × 에피소드 M개 성공률, 실패 영상 자동 저장'],[34,'오프라인 손실과 실제 성공률이 어긋나는 사례 분석 글 쓰기'],[32,'SQL 기초: 실험 결과 테이블 설계, JOIN, 인덱스 (SQLite로 시작)'],[33,'평가 하네스를 FastAPI 서비스로: 실험 결과를 DB에 저장하고 조회 API·간단한 결과 페이지 만들기']]},
- {id:'r6',name:'7. 강화학습·sim2real',s:35,e:39,goal:'보상으로 정책을 학습시키고, 시뮬레이션에서 실물로 옮길 때 무엇이 깨지는지 이해합니다.',topics:['MDP','PPO','SAC','도메인 랜덤화','sim2real','Stable-Baselines3'],
-  res:[['Hugging Face Deep RL 강좌','https://huggingface.co/learn/deep-rl-course'],['OpenAI Spinning Up','https://spinningup.openai.com'],['Stable-Baselines3','https://stable-baselines3.readthedocs.io']],
-  out:'내 reach 환경을 PPO로 학습 + 도메인 랜덤화 유무 비교',
-  t:[[35,'Deep RL 강좌: MDP, Q-learning, 정책 경사'],[36,'Spinning Up으로 PPO·SAC 원리 정리'],[37,'Stable-Baselines3로 MuJoCo 태스크 학습'],[38,'도메인 랜덤화(질량, 마찰, 지연) 넣고 성능 차이 측정'],[39,'로봇팔 조립 시작: 부품 검수, 모터 ID 설정']]},
- {id:'r7',name:'8. DIY 로봇팔·실물',s:40,e:46,goal:'모은 부품으로 SO-101 리더·팔로워를 조립하고, 직접 시연한 데이터로 실물 팔을 학습·평가합니다.',topics:['조립·캘리브레이션','원격조종','데이터 수집 파이프라인','데이터 품질 검사','ACT 실물 배포','성공률 평가'],
-  res:[['SO-101 설계·부품표','https://github.com/TheRobotStudio/SO-ARM100'],['LeRobot 문서','https://huggingface.co/docs/lerobot'],['SmolVLA 소개','https://huggingface.co/blog/smolvla']],
-  out:'"컵 옮기기" 50회 시연 데이터 → CI로 자동 품질 검사 → ACT 학습 → 실물 20회 시도 성공률 + 실패 분석',
-  t:[[40,'리더·팔로워 팔 조립, 캘리브레이션'],[41,'원격조종 + 카메라 2대 연결'],[42,'시연 50회 녹화, 데이터 품질 자동 검사 스크립트 (끊긴 프레임, 이상 액션)'],[43,'클라우드 GPU에서 ACT 학습'],[44,'맥북에서 정책 실행, 20회 시도 성공률 기록'],[45,'SmolVLA를 내 데이터로 파인튜닝, 언어 지시별 성공률 측정'],[46,'ACT vs SmolVLA 비교, 실패 사례 영상 분류'],[43,'데이터 품질 검사를 자동 파이프라인으로: 새 시연 데이터가 올라오면 GitHub Actions(CI)에서 검사하고 리포트 남기기']]},
- {id:'r8',name:'9. 포트폴리오·지원',s:47,e:50,goal:'결과물을 3분 안에 이해되게 정리하고, 1차 목표 직무부터 지원합니다.',topics:['프로젝트 글','데모 영상','프로젝트 딥다이브 준비','기술 면접','지원'],
-  res:[['MIT Robotic Manipulation','https://manipulation.mit.edu'],['Physical AI Jobs','https://physicalaijobs.co/physical-ai-jobs']],
-  out:'포트폴리오에 로봇 프로젝트 3개 (C++ 기구학, 시뮬 모방학습 평가 하네스, 실물 로봇팔)',
-  t:[[47,'프로젝트 글 3개: 문제, 방법, 측정한 성공률, 실패 분석'],[48,'실물 프로젝트 하나를 "가장 어려웠던 부분과 실패"부터 말하는 딥다이브로 연습'],[49,'1단계 공고 표 다시 보고 빈 곳 보완, 국내 플랫폼·데이터 직무부터 지원'],[50,'기술 면접 준비: FK/IK, BC/DAgger, PPO, sim2real, C++ 기초']]}
+ {id:"pre",name:"0. 사전 준비: 로봇 수학",s:1,e:5,goal:"과정에 없는 로봇 수학(회전, FK/IK, 야코비안)을 과정 시작 전에 다지고, 과정 조건을 확인합니다.",topics:["공고 요건 표","과정 조건 확인","선형대수","회전·동차변환","FK·IK·야코비안"],res:[["3Blue1Brown 선형대수","https://www.3blue1brown.com/topics/linear-algebra"],["Modern Robotics (무료)","https://hades.mech.northwestern.edu/index.php/Modern_Robotics"],["MuJoCo 문서","https://mujoco.readthedocs.io"]],out:"공고 15개 요건 표 + NumPy FK/IK 라이브러리 + MuJoCo 데모",
+  t:[
+  [1, "신입 공고 15개 모아 필수 요건 표 만들기, 1차 목표 직무 확정", 'p', 'pre-1'],
+  [1, "과정 문의: 수강료·국비, 평일 수업 시간, 맥 수강 가능 여부, 실물 로봇 사용 시간, 취업 지원", 't', 'pre-2'],
+  [2, "맥 환경: uv·Git·MuJoCo 설치, UTM에 우분투 VM 만들기 (과정 1주차 대비)", 'p', 'pre-3'],
+  [2, "Python·NumPy 복습: 배열, 브로드캐스팅, 클래스", 't', 'pre-4'],
+  [3, "선형대수 복습: 손으로 예제 풀기", 't', 'pre-5'],
+  [3, "회전행렬·쿼터니언·동차변환 함수 구현 + pytest", 'p', 'pre-6'],
+  [4, "6축 팔 FK 구현, MuJoCo 결과와 비교", 'p', 'pre-7'],
+  [5, "야코비안과 수치적 IK, MuJoCo 팔이 목표점 따라가기", 'p', 'pre-8'],
+  [5, "원리 정리: FK/IK·야코비안을 면접 답변처럼 쓰기", 'i', 'pre-9']
+  ]},
+ {id:"c1",name:"1. 과정: 리눅스·ROS 2",s:6,e:8,goal:"우분투, Git, ROS 2를 기초부터 심화까지 익힙니다. 수업 코드를 내 GitHub에 정리합니다.",topics:["우분투","Git","ROS 2 기초","ROS 2 심화"],res:[["ROS 2 Jazzy 튜토리얼","https://docs.ros.org/en/jazzy/Tutorials.html"]],out:"ROS 2 실습 코드 저장소 + 3줄 정리 노트",
+  t:[
+  [6, "과정 OT·환경 세팅: 우분투, Git, Python, ROS 2 기초", 't', 'c1-1'],
+  [7, "ROS 2 기초 실습 (설 연휴 주간, 토요일 휴강)", 't', 'c1-2'],
+  [8, "ROS 2 심화: 노드·토픽·서비스·액션·launch 직접 짜 보기", 'p', 'c1-3'],
+  [8, "배운 것 3줄 정리 + 실습 코드 GitHub 정리", 't', 'c1-4']
+  ]},
+ {id:"c2",name:"2. 과정: SLAM·MoveIt 2·비전·모방학습",s:9,e:12,goal:"모바일 로봇(SLAM, Nav2)과 로봇팔(MoveIt 2), 비전·LLM, 실물 모방학습을 차례로 경험합니다.",topics:["SLAM / Nav2","MoveIt 2","비전 · LLM","OMX 모방학습"],res:[["MoveIt 2 문서","https://moveit.picknik.ai"],["LeRobot 문서","https://huggingface.co/docs/lerobot"]],out:"MoveIt 2와 내 IK 비교 + OMX 모방학습 성공률 기록",
+  t:[
+  [9, "SLAM / Nav2 이론과 실습", 't', 'c2-1'],
+  [10, "MoveIt 2: 사전 준비 때 만든 IK와 결과 비교", 'p', 'c2-2'],
+  [11, "비전 · LLM 이론과 실습", 't', 'c2-3'],
+  [12, "OMX 모방학습: 시연 수집 → 학습 → 성공률 기록", 'p', 'c2-4'],
+  [12, "모방학습 원리 정리: BC, 액션 청크(ACT) 3줄 정리", 'i', 'c2-5']
+  ]},
+ {id:"c3",name:"3. 과정: 미니 프로젝트 3개",s:13,e:18,goal:"두산 로봇팔, 자율주행, OMX 모방학습팔로 2주씩 프로젝트를 하고, 매번 숫자와 실패를 기록합니다.",topics:["두산 로봇팔","자율주행","OMX 모방학습팔","측정·실패 기록"],res:[],out:"미니 프로젝트 3개의 영상·측정값·실패 원인 기록",
+  t:[
+  [13, "미니 ① 두산 로봇팔: 범위와 완료 기준 정하기", 'p', 'c3-1'],
+  [14, "두산 로봇팔 결과 정리: 영상, 측정값, 실패 원인", 'p', 'c3-2'],
+  [15, "미니 ② 자율주행: 범위와 완료 기준 정하기", 'p', 'c3-3'],
+  [16, "자율주행 결과 정리: 영상, 측정값, 실패 원인", 'p', 'c3-4'],
+  [17, "미니 ③ OMX 모방학습팔: 시연 수집과 학습", 'p', 'c3-5'],
+  [18, "OMX 결과 정리: 성공률, 실패 유형, 데이터 품질", 'p', 'c3-6']
+  ]},
+ {id:"c4",name:"4. 과정: 파이널 프로젝트",s:19,e:24,goal:"파이널 프로젝트를 포트폴리오 1번으로 만듭니다. 비전·LLM과 로봇팔을 합친 하이브리드 주제를 추천합니다.",topics:["주제·완료 기준","성공률·지연 측정","발표","프로젝트 글"],res:[],out:"파이널 프로젝트 데모 + 발표 + 프로젝트 글 초안 (포트폴리오 01)",
+  t:[
+  [19, "파이널 주제 정하기: 비전·LLM + 로봇팔 하이브리드 추천", 'p', 'c4-1'],
+  [20, "설계: 역할 분담, 완료 기준, 측정 지표(성공률·지연)", 'p', 'c4-2'],
+  [21, "구현 1차", 'p', 'c4-3'],
+  [22, "구현 2차 + 평가 실험", 'p', 'c4-4'],
+  [23, "결과 분석과 발표 자료", 'p', 'c4-5'],
+  [24, "최종 발표·수료 + 프로젝트 글 초안. SO-101 구매 여부 결정", 'p', 'c4-6']
+  ]},
+ {id:"cpp",name:"5. C++: 내 IK를 C++로",s:25,e:29,goal:"공고 필수 요건인 C++을, 사전 준비 때 만든 FK/IK를 옮기면서 익힙니다.",topics:["C→C++","RAII·STL","CMake·GoogleTest","Eigen","pybind11"],res:[["learncpp.com","https://www.learncpp.com"],["Eigen 문서","https://eigen.tuxfamily.org/dox/"],["pybind11","https://pybind11.readthedocs.io"]],out:"C++/Eigen IK 모듈 + 테스트 + Python 연결 + ROS 2 노드 (포트폴리오 02)",
+  t:[
+  [25, "learncpp 기초: 타입, 함수, 참조·포인터 (C와 다른 점)", 't', 'cpp-1'],
+  [26, "클래스, RAII, 스마트 포인터, STL", 't', 'cpp-2'],
+  [27, "CMake 빌드 + GoogleTest", 'p', 'cpp-3'],
+  [28, "Eigen으로 FK/IK 옮기기", 'p', 'cpp-4'],
+  [29, "pybind11로 Python에서 호출·속도 비교, ROS 2 노드로 감싸기", 'p', 'cpp-5']
+  ]},
+ {id:"il",name:"6. 딥러닝·모방학습 원리",s:30,e:38,goal:"과정에서 써 본 모방학습을 원리부터 다시 짚고, 성공률·추론 시간을 재는 평가 체계를 만듭니다.",topics:["PyTorch","트랜스포머","BC·DAgger","ACT·Diffusion","평가 하네스","Isaac Lab"],res:[["LeRobot 문서","https://huggingface.co/docs/lerobot"],["ACT / ALOHA","https://tonyzhaozhao.github.io/aloha/"],["Diffusion Policy","https://diffusion-policy.cs.columbia.edu"]],out:"ACT·Diffusion·SmolVLA 성공률·추론 시간 비교표 + 평가 하네스",
+  t:[
+  [30, "PyTorch 필수: 텐서, autograd, 학습 루프", 't', 'il-1'],
+  [31, "트랜스포머 구조 (ACT 이해에 필요한 만큼)", 't', 'il-2'],
+  [32, "BC·DAgger·분포 이동 + 확률 복습", 'i', 'il-3'],
+  [33, "LeRobot 시뮬 데이터셋으로 ACT 학습", 'p', 'il-4'],
+  [34, "평가 하네스: 성공률, 추론 시간, 실패 영상 자동 저장", 'p', 'il-5'],
+  [35, "Diffusion Policy 학습, ACT와 비교", 'p', 'il-6'],
+  [36, "플로우 매칭 개념 + SmolVLA 시뮬 파인튜닝", 'i', 'il-7'],
+  [37, "PPO 원리 + 클라우드 GPU에서 Isaac Lab reach 학습", 'p', 'il-8'],
+  [38, "여유 주간 · 흐름도: BC → ACT → Diffusion → VLA", 'i', 'il-9']
+  ]},
+ {id:"hy",name:"7. 하이브리드 프로젝트",s:39,e:45,goal:"범용 AI가 판단하고, MoveIt 2가 경로를 잇고, ACT가 정밀하게 잡는 로봇을 만들어 세 가지 지표로 비교합니다.",topics:["하네스 설계","3D 위치","Claude API 도구","MoveIt 2","ACT 연결"],res:[["MIT Robotic Manipulation","https://manipulation.mit.edu"]],out:"하이브리드 로봇 데모 + 성공률·지연·비용 비교표 (포트폴리오 03)",
+  t:[
+  [39, "Agentic Robotics 원문 확인과 3줄 정리, 하네스 설계", 'i', 'hy-1'],
+  [40, "카메라 좌표 → 로봇 좌표, 물체 3D 위치 구하기", 'p', 'hy-2'],
+  [41, "Claude API에 하네스를 도구로 주고 시뮬 작업 수행", 'p', 'hy-3'],
+  [42, "키포즈 + MoveIt 2 경로 + 잡기는 ACT로 넘기기", 'p', 'hy-4'],
+  [43, "실물 적용 (쓸 수 있는 팔로)", 'p', 'hy-5'],
+  [44, "ACT 단독 vs 하이브리드: 성공률·지연·비용 비교", 'p', 'hy-6'],
+  [45, "여유 주간", 't', 'hy-7']
+  ]},
+ {id:"job",name:"8. 포트폴리오·지원",s:46,e:50,goal:"프로젝트 3개를 3분 안에 이해되게 정리하고 국내 로봇 SW 신입부터 지원합니다.",topics:["프로젝트 글","데모 영상","딥다이브","기술 면접","코딩 테스트"],res:[["Physical AI Jobs","https://physicalaijobs.co/physical-ai-jobs"]],out:"포트폴리오 3개 + 지원",
+  t:[
+  [46, "프로젝트 글 3개: 과정 파이널, C++ 기구학, 하이브리드", 'p', 'job-1'],
+  [47, "GitHub 정리, 데모 영상", 'p', 'job-2'],
+  [48, "딥다이브 연습 + 1주차 공고 다시 확인", 'i', 'job-3'],
+  [49, "지원 시작", 'p', 'job-4'],
+  [50, "기술 면접 + 코딩 테스트 실전 모의", 'i', 'job-5']
+  ]}
 ];
-const WG = ["Python 기본 문법과 클래스를 다시 손에 붙입니다", "NumPy를 익히고 작은 CLI를 AI와 같이 짜서 한 줄씩 설명할 수 있게 만듭니다", "개발 환경과 시뮬레이터를 켜서 첫 모델을 띄웁니다", "공고 20개를 모아 요구 기술을 표로 정리합니다", "LeRobot 흐름을 그림으로 그리고 목표 직무를 확정합니다", "선형대수를 손으로 다시 풀어 고유값·SVD까지 감을 되찾습니다", "확률 기초(가우시안·베이즈·최대우도)를 다시 정리합니다", "회전행렬·쿼터니언 변환 함수를 직접 구현합니다", "2링크 팔 순기구학을 코드와 테스트로 완성합니다", "야코비안과 수치적 역기구학을 구현합니다", "6축 팔이 MuJoCo에서 목표점을 따라가게 만듭니다", "C와 다른 C++ 기본(참조·포인터·타입)을 정리합니다", "클래스·RAII·스마트 포인터·STL을 손에 익힙니다", "CMake와 GoogleTest로 작은 프로젝트를 빌드합니다", "Eigen으로 회전과 동차변환을 다시 구현합니다", "FK/IK를 C++로 옮기고 Python에서 불러 속도를 비교합니다", "Linux 명령어와 Docker로 로봇 개발 컨테이너를 만듭니다", "PD 제어로 1자유도 진자를 원하는 각도에 세웁니다", "ROS 2 노드·토픽·런치를 Docker에서 실습합니다", "URDF로 팔 모델을 만들고 RViz로 확인합니다", "MuJoCo 팔을 ROS 2 노드로 PD 제어합니다", "나만의 reach 환경을 만들고 서보 모터를 주문합니다", "클라우드 GPU에서 Isaac Lab 예제를 한 번 돌려 봅니다", "PyTorch 학습 루프를 처음부터 직접 짭니다", "CNN 분류기를 학습시키고 맥·클라우드 속도를 비교합니다", "작은 트랜스포머를 직접 구현합니다", "실험 기록 도구로 하이퍼파라미터를 비교합니다", "로봇팔 부품 출력을 맡기고 제어보드·전원을 삽니다", "행동 복제와 분포 이동을 설명할 수 있게 정리합니다", "LeRobot 데이터셋 구조를 뜯어봅니다", "ACT를 시뮬 태스크에서 학습시킵니다", "Diffusion Policy로 같은 태스크를 학습해 비교합니다", "평가 하네스를 만들고 SQL로 결과 테이블을 설계합니다", "평가 결과를 FastAPI 서비스로 쌓고, 손실과 성공률의 차이를 글로 씁니다", "MDP부터 정책 경사까지 강화학습 기초를 잡습니다", "PPO·SAC 원리를 정리합니다", "Stable-Baselines3로 MuJoCo 태스크를 학습시킵니다", "도메인 랜덤화 유무로 성능 차이를 측정합니다", "부품을 검수하고 모터 ID를 설정합니다", "리더·팔로워 팔을 조립하고 캘리브레이션합니다", "원격조종과 카메라 2대를 연결합니다", "시연 50회를 녹화하고 데이터 품질을 자동 검사합니다", "클라우드 GPU에서 실물 데이터로 ACT를 학습시킵니다", "실물 팔에서 20회 시도해 성공률을 기록하고, 데이터 검사를 CI로 자동화합니다", "SmolVLA를 내 데이터로 파인튜닝합니다", "ACT와 SmolVLA를 비교하고 실패 영상을 분류합니다", "프로젝트 글 3개를 문제·방법·결과·실패 순서로 씁니다", "실물 프로젝트 딥다이브 발표를 연습합니다", "빈 곳을 보완하고 1차 목표 직무부터 지원합니다", "기술 면접 단골 질문을 소리 내어 답해 봅니다"];
-const TASKS = P.flatMap(p => p.t.map(([w,text],i) => ({id:p.id+'_'+i, w, text, p:p.id})));
+const WG = ["신입 공고 15개 모아 필수 요건 표 만들기, 1차 목표 직무 확정 · 과정 문의: 수강료·국비, 평일 수업 시간, 맥 수강 가능 여부, 실물 로봇 사용 시간, 취업 지원",
+ "맥 환경: uv·Git·MuJoCo 설치, UTM에 우분투 VM 만들기 (과정 1주차 대비) · Python·NumPy 복습: 배열, 브로드캐스팅, 클래스",
+ "선형대수 복습: 손으로 예제 풀기 · 회전행렬·쿼터니언·동차변환 함수 구현 + pytest",
+ "6축 팔 FK 구현, MuJoCo 결과와 비교",
+ "야코비안과 수치적 IK, MuJoCo 팔이 목표점 따라가기 · 원리 정리: FK/IK·야코비안을 면접 답변처럼 쓰기",
+ "과정 OT·환경 세팅: 우분투, Git, Python, ROS 2 기초",
+ "ROS 2 기초 실습 (설 연휴 주간, 토요일 휴강)",
+ "ROS 2 심화: 노드·토픽·서비스·액션·launch 직접 짜 보기 · 배운 것 3줄 정리 + 실습 코드 GitHub 정리",
+ "SLAM / Nav2 이론과 실습",
+ "MoveIt 2: 사전 준비 때 만든 IK와 결과 비교",
+ "비전 · LLM 이론과 실습",
+ "OMX 모방학습: 시연 수집 → 학습 → 성공률 기록 · 모방학습 원리 정리: BC, 액션 청크(ACT) 3줄 정리",
+ "미니 ① 두산 로봇팔: 범위와 완료 기준 정하기",
+ "두산 로봇팔 결과 정리: 영상, 측정값, 실패 원인",
+ "미니 ② 자율주행: 범위와 완료 기준 정하기",
+ "자율주행 결과 정리: 영상, 측정값, 실패 원인",
+ "미니 ③ OMX 모방학습팔: 시연 수집과 학습",
+ "OMX 결과 정리: 성공률, 실패 유형, 데이터 품질",
+ "파이널 주제 정하기: 비전·LLM + 로봇팔 하이브리드 추천",
+ "설계: 역할 분담, 완료 기준, 측정 지표(성공률·지연)",
+ "구현 1차",
+ "구현 2차 + 평가 실험",
+ "결과 분석과 발표 자료",
+ "최종 발표·수료 + 프로젝트 글 초안. SO-101 구매 여부 결정",
+ "learncpp 기초: 타입, 함수, 참조·포인터 (C와 다른 점) · 코딩 테스트 3시간",
+ "클래스, RAII, 스마트 포인터, STL · 코딩 테스트 3시간",
+ "CMake 빌드 + GoogleTest · 코딩 테스트 3시간",
+ "Eigen으로 FK/IK 옮기기 · 코딩 테스트 3시간",
+ "pybind11로 Python에서 호출·속도 비교, ROS 2 노드로 감싸기 · 코딩 테스트 3시간",
+ "PyTorch 필수: 텐서, autograd, 학습 루프 · 코딩 테스트 3시간",
+ "트랜스포머 구조 (ACT 이해에 필요한 만큼) · 코딩 테스트 3시간",
+ "BC·DAgger·분포 이동 + 확률 복습 · 코딩 테스트 3시간",
+ "LeRobot 시뮬 데이터셋으로 ACT 학습 · 코딩 테스트 3시간",
+ "평가 하네스: 성공률, 추론 시간, 실패 영상 자동 저장 · 코딩 테스트 3시간",
+ "Diffusion Policy 학습, ACT와 비교 · 코딩 테스트 3시간",
+ "플로우 매칭 개념 + SmolVLA 시뮬 파인튜닝 · 코딩 테스트 3시간",
+ "PPO 원리 + 클라우드 GPU에서 Isaac Lab reach 학습 · 코딩 테스트 3시간",
+ "여유 주간 · 흐름도: BC → ACT → Diffusion → VLA · 코딩 테스트 3시간",
+ "Agentic Robotics 원문 확인과 3줄 정리, 하네스 설계 · 코딩 테스트 3시간",
+ "카메라 좌표 → 로봇 좌표, 물체 3D 위치 구하기 · 코딩 테스트 3시간",
+ "Claude API에 하네스를 도구로 주고 시뮬 작업 수행 · 코딩 테스트 3시간",
+ "키포즈 + MoveIt 2 경로 + 잡기는 ACT로 넘기기 · 코딩 테스트 3시간",
+ "실물 적용 (쓸 수 있는 팔로) · 코딩 테스트 3시간",
+ "ACT 단독 vs 하이브리드: 성공률·지연·비용 비교 · 코딩 테스트 3시간",
+ "여유 주간 · 코딩 테스트 3시간",
+ "프로젝트 글 3개: 과정 파이널, C++ 기구학, 하이브리드 · 코딩 테스트 3시간",
+ "GitHub 정리, 데모 영상 · 코딩 테스트 3시간",
+ "딥다이브 연습 + 1주차 공고 다시 확인 · 코딩 테스트 3시간",
+ "지원 시작 · 코딩 테스트 3시간",
+ "기술 면접 + 코딩 테스트 실전 모의 · 코딩 테스트 3시간"];
+const TASKS = P.flatMap(p => p.t.map(([w,text,imp,id]) => ({id, w, text, p:p.id, imp})));
 const GAP = [['Python',15],['백엔드·데이터 파이프라인',15],['로봇 수학',45],['딥러닝 학습',30],['C++',5],['ROS 2',0],['모방·강화학습',5],['실물 로봇',0]];
 
 const MX = [
@@ -649,7 +742,10 @@ const SRC = [
  ['Figure AI 면접 준비 가이드 (3자 사이트)','https://www.techinterview.org/post/3233477920/figure-ai-interview-guide/'],
  ['Physical Intelligence 면접 가이드 (3자 사이트)','https://www.techinterview.org/companies/physical-intelligence-interview-guide/'],
  ['로봇 학습 엔지니어 채용 관점 (olive.is)','https://olive.is/answers/hiring-robot-learning-engineer/'],
- ['SW 엔지니어의 로보틱스 전환 (fusybots)','https://www.fusybots.com/post/software-engineer-to-robotics-engineer']
+ ['SW 엔지니어의 로보틱스 전환 (fusybots)','https://www.fusybots.com/post/software-engineer-to-robotics-engineer'],
+ ['로보티즈 휴머노이드 시스템 SW 엔지니어 (링커리어)','https://linkareer.com/activity/346759'],
+ ['두산로보틱스 ROS 엔지니어 (원티드)','https://www.wanted.co.kr/wd/279673'],
+ ['모빌에이트 자율주행 로봇 제어(ROS) (freehire)','https://freehire.me/jobs/jeonggyujig-ai-jayuljuhaeng-robos-jeeo-ros-timweon-mojib-ju-mobileiteu-zwp6vncw']
 ];
 
 const $ = id => document.getElementById(id);
@@ -657,14 +753,15 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const pad = n => String(n).padStart(2,'0');
 const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const V3START = '2026-12-21'; /* 과정 시작(2027-01-26)이 6주차가 되도록 맞춘 시작일 */
 const nextMon = () => { const d = new Date(); d.setHours(0,0,0,0); const k = (8 - d.getDay()) % 7; d.setDate(d.getDate() + k); return ymd(d); };
 
-let S = {settings:{start:nextMon(), hours:10}, done:{}, logs:{}, todos:{}, plan:null, ms:{}};
+let S = {settings:{start:V3START, hours:15, v:3}, done:{}, logs:{}, todos:{}, plan:null, ms:{}};
 let store = null, col = null, last = null;
 
 const scale = () => BASEH / S.settings.hours;
-const total = () => Math.max(1, Math.round(BASE * scale()));
-const realWk = w => Math.max(1, Math.ceil(w * scale() - 1e-9));
+const total = () => FIX + Math.max(1, Math.round((BASE - FIX) * scale()));
+const realWk = w => w <= FIX ? w : FIX + Math.max(1, Math.ceil((w - FIX) * scale() - 1e-9));
 const wkOf = dstr => Math.floor((parse(dstr) - parse(S.settings.start)) / 6048e5) + 1;
 const today = () => ymd(new Date());
 const curWk = () => Math.min(total(), Math.max(1, wkOf(today())));
@@ -686,7 +783,7 @@ function render(){
     return '<div class="g"><span class="nm">'+esc(p.name)+'</span><div class="lane"><a href="#'+p.id+'" class="seg'+(p===ph?' cur':'')+'" style="left:'+L+'%;width:'+W+'%">'+s+'–'+e+'주</a><span class="now" style="left:'+nowPct+'%"></span></div></div>'; }).join('');
 
   $('phases').innerHTML = P.map(p => { const [b,a] = phPct(p); return '<details class="phz" id="'+p.id+'"'+(UI.ph[p.id] ?? (p===ph) ? ' open' : '')+'><summary><h3>'+esc(p.name)+'</h3><span class="when">'+realWk(p.s)+'–'+realWk(p.e)+'주차</span><span class="pp">'+b+'/'+a+' 완료'+(p===ph?' · 지금 단계':'')+'</span></summary><article class="phase"><div><p>'+esc(p.goal)+'</p><div class="chips">'+p.topics.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="mute small">자료</div><ul class="res">'+p.res.map(([a,u])=>'<li><a href="'+u+'" target="_blank" rel="noopener">'+esc(a)+'</a></li>').join('')+'</ul><div class="out"><b>결과물</b> · '+esc(p.out)+'</div></div><ul class="tasks">'+
-    p.t.map((x,i)=>li(p.id+'_'+i, x[1], realWk(x[0])+'주차', false)).join('')+'</ul></article></details>'; }).join('');
+    p.t.map(x=>li(x[3], x[1], realWk(x[0])+'주차', false)).join('')+'</ul></article></details>'; }).join('');
 
   const L = Object.entries(S.logs).sort((a,b)=> b[1].date.localeCompare(a[1].date) || b[0].localeCompare(a[0]));
   $('logList').innerHTML = L.length ? L.slice(0,60).map(([k,v]) => '<li><span class="d">'+esc(v.date.slice(5).replace('-','/'))+'</span><span class="h">'+fmtH(v.h)+'</span><span class="t">'+esc(v.note||'')+'</span><button class="x" data-dellog="'+esc(k)+'" aria-label="기록 삭제">×</button></li>').join('')
@@ -699,25 +796,25 @@ function render(){
 const HUE = [230,205,25,265,185,325,45,150,5,95];
 const md = d => (d.getMonth()+1)+'/'+d.getDate();
 const phEnd = p => { const d = wkStart(realWk(p.e)); d.setDate(d.getDate()+6); return d; };
-const phPct = p => { const b = p.t.filter((_,i)=>isDone(p.id+'_'+i)).length; return [b, p.t.length, Math.round(b/p.t.length*100)]; };
+const phPct = p => { const b = p.t.filter(x=>isDone(x[3])).length; return [b, p.t.length, Math.round(b/p.t.length*100)]; };
 const wkTasks = w => TASKS.filter(t => realWk(t.w) === w);
 let calM = null, selW = null, selD = null;
 
 /* ===== RoboPath: priority engine ===== */
-const IMP = {rp:'tttp', r0:'ttpttp', r1:'tiiiip', r2:'tittpt', r3:'iitpptt', r4:'ititt', r5:'itppppip', r6:'iitpt', r7:'ttpppppp', r8:'pipi'};
+/* 과제별 중요도(p·i·t)는 P의 각 과제 세 번째 값에 있습니다 */
 const IMPN = {p:['포트폴리오 직결',25], i:['면접 빈출',20], t:['핵심 이론',10]};
 const SK = [
- {id:'ros', name:'ROS 2·시뮬레이션', ph:['r3'], base:0},
- {id:'real', name:'실물 로봇·데이터 수집', ph:['r7'], base:0},
- {id:'cpp', name:'C++·Linux', ph:['r2'], base:5},
- {id:'il', name:'모방·강화학습', ph:['r5','r6'], base:5},
- {id:'job', name:'포트폴리오·지원 준비', ph:['r0','r8'], base:20},
- {id:'dl', name:'딥러닝 학습', ph:['r4'], base:30},
- {id:'math', name:'로봇 수학·기구학', ph:['r1'], base:45},
- {id:'py', name:'Python·백엔드 기초', ph:['rp'], base:10}
+ {id:'ros', name:'ROS 2·시뮬레이션', ph:['c1','c2'], base:0},
+ {id:'real', name:'실물 로봇·데이터 수집', ph:['c3','c4'], base:0},
+ {id:'cpp', name:'C++·Linux', ph:['cpp'], base:5},
+ {id:'il', name:'모방학습·하이브리드', ph:['hy'], base:5},
+ {id:'job', name:'포트폴리오·지원 준비', ph:['job'], base:20},
+ {id:'dl', name:'딥러닝·모방학습 원리', ph:['il'], base:30},
+ {id:'math', name:'로봇 수학·기구학', ph:['pre'], base:45},
+ {id:'py', name:'Python 기초', ph:[], base:10}
 ];
 const PH2SK = {}; SK.forEach(s => s.ph.forEach(p => PH2SK[p] = s.id));
-const PROJ = {rp:'Python 복습 CLI', r0:'직무 분석 표', r1:'포트폴리오 01 · 기구학 라이브러리', r2:'포트폴리오 01 · 기구학 라이브러리', r3:'ROS 2 제어 데모', r4:'학습 실험 기록', r5:'포트폴리오 02 · 모방학습 평가 하네스', r6:'포트폴리오 02 · 강화학습 비교', r7:'포트폴리오 03 · 실물 로봇팔', r8:'포트폴리오 정리·지원'};
+const PROJ = {"pre":"기구학 라이브러리","c1":"ROS 2 실습","c2":"MoveIt·모방학습 실습","c3":"미니 프로젝트 3개","c4":"포트폴리오 01 · 파이널","cpp":"포트폴리오 02 · C++ 기구학","il":"평가 하네스","hy":"포트폴리오 03 · 하이브리드","job":"포트폴리오 정리·지원"};
 const TPL = {
  t:['자료를 열고 오늘 할 범위 정하기','따라 하며 직접 손으로 풀거나 실행하기','핵심을 3줄로 요약해 노트에 남기기'],
  i:['개념을 한 문단으로 정리하기','작은 예제나 코드로 직접 확인하기','면접처럼 소리 내어 2분 설명해 보기'],
@@ -739,8 +836,7 @@ const lvl = v => v < 50 ? ['red','시급','lv-red'] : v < 80 ? ['amb','집중','
 function meta(t){
   const custom = t.custom, d = S.done[t.id] || (custom ? S.todos[t.id] : null) || {};
   const ph = custom ? phaseAt(t.week) : P.find(p => p.id === t.p);
-  const k = custom ? 0 : +t.id.split('_')[1];
-  const imp = custom ? (t.imp || 't') : ((IMP[t.p]||'')[k] || 't');
+  const imp = t.imp || 't';
   const skId = PH2SK[ph.id], sk = SK.find(s => s.id === skId), sv = sk ? skScore(sk) : 100;
   const baseWk = custom ? null : t.w;
   const cnt = custom ? 1 : TASKS.filter(x => x.w === t.w).length;
@@ -971,13 +1067,13 @@ let UI = {sec:{}, ph:{}, done:false};
 try{ UI = Object.assign(UI, JSON.parse(localStorage.getItem(LSU)) || {}); }catch(e){}
 function uiSave(){ try{ localStorage.setItem(LSU, JSON.stringify(UI)); }catch(e){} }
 function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
-function lsLoad(){ try{ const v = JSON.parse(localStorage.getItem(LS)); if (v && v.settings) S = Object.assign(S, v); }catch(e){} }
+function lsLoad(){ try{ const v = JSON.parse(localStorage.getItem(LS)); if (v && v.settings) S = Object.assign(S, v); if (!S.settings || S.settings.v !== 3) S.settings = {start:V3START, hours:15, v:3}; }catch(e){} }
 async function put(key, val){
   if (col){ try{ val === null ? await col.doc(key).delete() : await col.doc(key).set(val); }catch(e){ $('sync').textContent = '저장 실패. 잠시 뒤 다시 시도하세요.'; } }
   else lsSave();
 }
 function applyDoc(key, v){
-  if (key === 'settings') S.settings = Object.assign({start:nextMon(),hours:10}, v);
+  if (key === 'settings'){ if (!v || v.v !== 3){ S.settings = {start:V3START, hours:15, v:3}; S.resetSettings = true; } else S.settings = Object.assign({start:V3START,hours:15,v:3}, v); }
   else if (key.startsWith('t_')) S.done[key.slice(2)] = v;
   else if (key.startsWith('l_')) S.logs[key] = v;
   else if (key.startsWith('c_')) S.todos[key] = v;
@@ -1031,7 +1127,7 @@ $('lDate').value = today();
 
 $('mx').innerHTML = MX.map(r => '<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
 $('src').innerHTML = SRC.map(([a,u]) => '<li><a href="'+u+'" target="_blank" rel="noopener">'+esc(a)+'</a></li>').join('');
-const SEC = {calendar:'', stepsSec:'', jobs:'1차 목표 데이터·평가·플랫폼 엔지니어 · 공고 11개 비교', timeline:'10단계 50주 일정과 오늘 위치', curriculum:'단계별 주제·자료·결과물 · 지금 단계만 펼쳐 둡니다', log:'', gear:'SO-101 부품 6종 · 22주차부터 차례로 구매', me:'출발점 수준 8개 항목'};
+const SEC = {calendar:'', stepsSec:'', jobs:'1차 목표 로봇 SW 엔지니어 신입 · 공고 비교', timeline:'9단계 50주 일정과 오늘 위치', curriculum:'단계별 주제·자료·결과물 · 지금 단계만 펼쳐 둡니다', log:'', gear:'과정 장비로 먼저 · SO-101은 24주차에 결정', me:'출발점 수준 8개 항목'};
 for (const [id, hint] of Object.entries(SEC)){
   const sec = $(id), wrap = sec.querySelector('.wrap'), h2 = sec.querySelector('h2');
   const d = document.createElement('details'); d.className = 'sec'; d.dataset.k = id; d.open = !!UI.sec[id];
@@ -1048,7 +1144,7 @@ function openTo(hash){ const el = hash && document.getElementById(hash.slice(1))
   let p = el; while (p){ if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; } }
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) openTo(a.getAttribute('href')); });
 window.addEventListener('hashchange', () => openTo(location.hash));
-$('stepsAll').addEventListener('click', e => { const sh = $('steps').classList.toggle('short'); e.currentTarget.textContent = sh ? '전체 10단계 보기' : '지금 단계 근처만 보기'; e.currentTarget.setAttribute('aria-expanded', String(!sh)); });
+$('stepsAll').addEventListener('click', e => { const sh = $('steps').classList.toggle('short'); e.currentTarget.textContent = sh ? '전체 단계 보기' : '지금 단계 근처만 보기'; e.currentTarget.setAttribute('aria-expanded', String(!sh)); });
 /* ===== RoboPath handlers ===== */
 function stepToggle(id, i, on){
   const t = TASKS.find(x => x.id === id);
@@ -1109,7 +1205,8 @@ $('sync').textContent = '이 브라우저에 저장 중';
       S = {settings:Object.assign({}, S.settings), done:{}, logs:{}, todos:{}, plan:null, ms:{}};
       let hasSettings = false;
       for (const d of snap.docs){ const k = d.id || (d.ref && d.ref.id); if (!k) continue; if (k==='settings') hasSettings = true; applyDoc(k, d.data()); }
-      if (!hasSettings && !snap.metadata?.fromCache) S.settings = {start:nextMon(), hours:10};
+      if (!hasSettings && !snap.metadata?.fromCache) S.settings = {start:V3START, hours:15, v:3};
+      if (S.resetSettings){ delete S.resetSettings; put('settings', S.settings); }
       $('sync').textContent = '계정에 저장됨 · 폰과 PC에서 같이 보입니다';
       render();
     }, () => { clearTimeout(timer); $('sync').textContent = '계정 저장소에 연결하지 못했습니다. 이 브라우저에 저장 중'; });
