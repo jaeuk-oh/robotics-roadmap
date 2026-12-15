@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>로보틱스 엔지니어 로드맵</title>
-<meta name="claude:search" content="RoboPath: 로보틱스·피지컬 AI 반전공자 취업 대시보드. 오늘 최우선 과제와 세부 체크리스트, 우선순위 대기열, 역량 병목(Skill Gap), D-7 채용 일정을 한 화면에 보여 줍니다. 피지컬 AI·로봇 SW 엔지니어가 되기 위한 12개월 학습 대시보드로, 사전 준비 → 재직자 과정(ROS 2·MoveIt 2·실물 로봇) → 자습(C++·모방학습·하이브리드) 순서입니다. 채용공고 요구 기술을 비교한 직무 분석이 있고, 월 달력에서 주차와 단계를 보며 할 일을 체크하고, 공부 시간을 기록하고, 단계별 커리큘럼과 자료, 로봇팔 장비 가이드를 봅니다. 간트 차트 같은 타임라인과 체크리스트가 있는 학습 플래너이자 일정 관리 도구입니다.">
+<meta name="claude:search" content="RoboPath: 로보틱스·피지컬 AI 취업을 준비하는 12개월 학습 대시보드입니다. 오늘 할 일과 체크리스트, 역량 병목(Skill Gap), D-7 채용 일정, 월 달력, 단계별 커리큘럼(사전 준비 → 재직자 과정 → C++·모방학습·하이브리드 자습)을 보여 줍니다. 직무 분석에서는 공고 요구 기술을 비교하고, 버튼을 누르면 웹을 검색해 최신 국내 로봇 공고를 지원 가능 시점별로 정리합니다. 학습 플래너이자 채용 공고 트래커입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -334,6 +334,11 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
 .dl li .ci{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:1.8;flex:none}
 .dl li .ar{color:var(--mute)}
 .planh{padding-bottom:8px}.planh h2{margin-bottom:4px}
+.live{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,24px)}.lhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}.lhead h3{margin:0}.lctl{display:flex;flex-wrap:wrap;gap:8px}
+.jf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.jf button{min-height:40px;padding:6px 12px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px}.jf button[aria-pressed=true]{background:var(--brick);border-color:var(--brick);color:var(--panel)}
+.jobs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.jobs li{border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start;background:var(--bg)}
+.jobs .co{font-size:13px;color:var(--mute)}.jobs h4{margin:0;font-size:17px;line-height:1.35}.jobs .fit{font-size:13px;font-weight:700;color:var(--c)}.jobs .why{font-size:14px;margin:0}.jobs .chips{margin:2px 0}.jobs .chips .pl{background:transparent}.jobs .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.jobs .act a,.jobs .act button{font-size:14px;min-height:40px;padding:8px 12px;border-radius:6px}.jobs .act a{border:1px solid var(--line);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.f-now{--c:var(--grnt)}.f-after{--c:var(--brick)}.f-later{--c:var(--ambt)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -465,6 +470,14 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
       <div class="trk"><b>2차 목표 · 1차 직무에서 2~3년</b><h3>로봇 학습 엔지니어</h3><p class="small">모방학습·강화학습 정책을 학습시켜 실물에 배포. 실물 배포 경험과 C++가 필수입니다.</p><p class="small mute">예: 테슬라 Optimus Manipulation, Figure Helix AI Engineer</p></div>
       <div class="trk"><b>대안</b><h3>로봇 학습 데이터·평가·플랫폼 엔지니어</h3><p class="small">데이터 수집·품질 검사, 학습 파이프라인, 평가 하네스. 백엔드 실무 경력을 요구하는 공고가 많아 지금은 대안으로 둡니다.</p><p class="small mute">예: 레인보우로보틱스 로봇 AI 플랫폼 SW, Physical Intelligence 데이터 품질 SW</p></div>
       <div class="trk"><b>지금은 제외</b><h3>연구 과학자</h3><p class="small">박사 학위와 RSS·CoRL·ICRA 논문을 요구합니다. 대학원 진학을 정할 때 다시 봅니다.</p><p class="small mute">예: 엔비디아 GEAR·Isaac 연구직, BD 강화학습 연구직</p></div>
+    </div>
+    <div class="live" id="live">
+      <div class="lhead"><div><h3>최신 공고 찾기</h3><p class="small mute" style="margin:4px 0 0">Claude가 지금 웹을 검색해 국내 공고를 모으고, 이 계획 기준으로 언제 지원할 수 있는지 나눕니다.</p></div>
+        <div class="lctl"><select id="jFocus" aria-label="찾을 직무"><option value="sw">로봇 SW 신입</option><option value="pai">로봇 학습·피지컬 AI</option><option value="data">로봇 데이터·플랫폼</option></select><button type="button" id="jGo">공고 찾기</button><button type="button" class="ghost" id="jStop" hidden>취소</button></div></div>
+      <p class="small" id="jMsg" role="status"></p>
+      <div class="jf" id="jFilter" hidden></div>
+      <ul class="jobs" id="jList"></ul>
+      <p class="small mute" id="jNote" hidden>검색 결과는 Claude가 웹에서 찾아 정리한 것이라 빠지거나 틀린 내용이 있을 수 있습니다. 지원 전에 공고 원문을 꼭 확인하세요.</p>
     </div>
     <h3 style="margin-top:28px">공고별 요구 기술</h3>
     <p class="mute small">● 필수 ○ 우대. 공고 원문이나 채용 사이트 요약에 적힌 것만 표시했습니다. 공고는 자주 바뀌니 지원 전에 원문을 다시 확인하세요.</p>
@@ -1189,6 +1202,56 @@ $('qAdd').addEventListener('submit', e => { e.preventDefault(); const v = $('qTe
 $('msForm').addEventListener('submit', e => { e.preventDefault(); const t = $('msT').value.trim(), d = $('msD').value; if (!t || !d) return;
   set('ms', 'm_'+Date.now(), {title:t, cat:$('msC').value, at:d}); $('msT').value=''; $('msD').value=''; });
 $('rediag').addEventListener('click', () => { $('setPop').hidden = true; set('settings', '', Object.assign({}, S.settings, {diag:null})); scrollTo({top:0}); });
+/* live job search: sample + webSearch */
+const FOCUS = {sw:'로봇 소프트웨어 엔지니어 신입 또는 경력 무관 (ROS 2, C++/Python, 로봇 제어·자율주행·매니퓰레이터)', pai:'로봇 학습·피지컬 AI 엔지니어 (모방학습, 강화학습, VLA, 로봇 파운데이션 모델)', data:'로봇 학습 데이터·평가·MLOps·플랫폼 엔지니어'};
+const FIT = {now:['지금 지원 가능','f-now'], after:['과정 수료 후 지원','f-after'], later:['경력 쌓은 뒤','f-later']};
+let jFit = 'all', jAbort = null;
+const okUrl = u => typeof u === 'string' && /^https?:\/\//.test(u);
+function jobsRender(){
+  const J = UI.jobs; if (!J || !Array.isArray(J.list)){ $('jList').innerHTML=''; $('jFilter').hidden = true; $('jNote').hidden = true; return; }
+  const n = k => J.list.filter(j => j.fit === k).length;
+  $('jFilter').hidden = false; $('jNote').hidden = false;
+  $('jFilter').innerHTML = [['all','전체 '+J.list.length]].concat(Object.keys(FIT).map(k => [k, FIT[k][0]+' '+n(k)])).map(([k,t]) => '<button type="button" data-jfit="'+k+'" aria-pressed="'+(jFit===k)+'">'+esc(t)+'</button>').join('');
+  const L = J.list.filter(j => jFit==='all' || j.fit===jFit);
+  $('jList').innerHTML = L.length ? L.map(j => { const f = FIT[j.fit] || FIT.later, dl = /^\d{4}-\d{2}-\d{2}$/.test(j.deadline||'') ? j.deadline : '';
+    const dd = dl ? Math.round((parse(dl) - parse(today()))/864e5) : null;
+    const due = dl ? (dd < 0 ? '마감됨' : dd === 0 ? '오늘 마감' : 'D-'+dd+' · '+dl.slice(5).replace('-','/')+' 마감') : esc(j.deadline || '마감일 확인 필요');
+    return '<li class="'+f[1]+'"><span class="co">'+esc(j.company||'')+'</span><h4>'+esc(j.title||'')+'</h4><span class="small mute">'+[j.location, j.career].filter(Boolean).map(esc).join(' · ')+(j.location||j.career?' · ':'')+due+'</span>'+
+      '<span class="fit">'+f[0]+'</span>'+(j.why ? '<p class="why">'+esc(j.why)+'</p>' : '')+
+      '<div class="chips">'+(j.must||[]).slice(0,6).map(x=>'<span>'+esc(x)+'</span>').join('')+(j.plus||[]).slice(0,4).map(x=>'<span class="pl">우대 · '+esc(x)+'</span>').join('')+'</div>'+
+      '<div class="act">'+(okUrl(j.url) ? '<a href="'+esc(j.url)+'" target="_blank" rel="noopener">공고 원문 보기</a>' : '')+(dl && dd >= 0 ? '<button type="button" class="ghost" data-jadd="'+esc(J.list.indexOf(j))+'">마감일을 일정에 넣기</button>' : '')+'</div></li>'; }).join('')
+    : '<li class="small mute">이 조건에 맞는 공고가 없습니다.</li>';
+}
+(async () => {
+  let sample = null, lim = null;
+  try{ sample = await claude.use('sample'); lim = sample && await sample.limits(); }catch(e){}
+  if (!sample || !lim || !lim.webSearch){ $('jGo').disabled = true; $('jMsg').textContent = '실시간 검색은 claude.ai 웹 버전에서만 됩니다.'+(UI.jobs ? ' 아래는 마지막으로 찾은 결과입니다.' : ''); return; }
+  if (UI.jobs) $('jMsg').textContent = '마지막 검색: '+new Date(UI.jobs.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+$('jFocus').querySelector('[value="'+UI.jobs.focus+'"]').textContent;
+  $('jGo').addEventListener('click', async () => {
+    const focus = $('jFocus').value; jAbort = new AbortController();
+    $('jGo').disabled = true; $('jStop').hidden = false; $('jMsg').textContent = '웹에서 공고를 찾는 중입니다. 1분쯤 걸릴 수 있습니다.';
+    const prompt = '오늘은 '+today()+'입니다. 웹 검색으로 지금 모집 중인 한국 채용 공고를 찾아 주세요.\n직무: '+FOCUS[focus]+'\n원티드, 사람인, 잡코리아, 로켓펀치, 리멤버와 회사 채용 페이지를 찾아보고, 마감이 지난 공고와 박사 전용 연구직은 빼 주세요. 최대 10개.\n\n'+
+      '지원자 계획: 주 15시간 독학 중. 2027년 6월 Physical AI 과정 수료 예정(ROS 2, SLAM·Nav2, MoveIt 2, 비전·LLM, 모방학습, 실물 로봇 미니 프로젝트). 2027년 하반기 C++, 모방학습 원리, 하이브리드 프로젝트. Python 개발 경험은 있으나 로봇·백엔드 실무 경력은 없음. 석사 없음.\n'+
+      'fit 기준: now = 경력 무관·신입이고 지금 기술로 지원 가능, after = 신입·주니어지만 ROS 2나 실물 로봇 경험이 필요해 과정 수료 뒤 지원, later = 경력 2년 이상이나 석사 이상 요구.\n\n'+
+      'JSON만 답하세요: {"jobs":[{"company":"회사","title":"공고 제목","location":"지역","career":"신입·경력 조건","deadline":"YYYY-MM-DD 또는 상시","must":["필수 기술"],"plus":["우대 기술"],"fit":"now|after|later","why":"이 지원자 기준 판단 한 문장, 존댓말","url":"공고 원문 https 주소"}]}\n검색에서 실제로 확인한 공고만 넣고, url은 검색 결과에 나온 그 공고 주소를 그대로 쓰세요.';
+    try{
+      const r = await sample.json(prompt, {webSearch:true, signal:jAbort.signal, modelTier:'default'});
+      const list = (r && Array.isArray(r.jobs) ? r.jobs : []).filter(j => j && j.title).slice(0, 12);
+      const ord = {now:0, after:1, later:2};
+      list.sort((a,b) => (ord[a.fit]??3)-(ord[b.fit]??3) || String(a.deadline).localeCompare(String(b.deadline)));
+      UI.jobs = {at:Date.now(), focus, list}; uiSave(); jFit = 'all'; jobsRender();
+      $('jMsg').textContent = list.length ? '공고 '+list.length+'개를 찾았습니다. 지원할 수 있는 시점별로 나눴습니다.' : '조건에 맞는 공고를 찾지 못했습니다. 다른 직무로 찾아보세요.';
+    }catch(e){
+      $('jMsg').textContent = e && e.name === 'AbortError' || jAbort.signal.aborted ? '검색을 취소했습니다.' : e && e.code === 'rate_limited' ? '지금은 검색 한도에 걸렸습니다. 잠시 뒤 다시 눌러 주세요.' : e && e.code === 'not_granted' ? 'Claude 사용 허락이 없어 검색하지 못했습니다.' : '검색에 실패했습니다. 잠시 뒤 다시 시도해 주세요.';
+    }finally{ $('jGo').disabled = false; $('jStop').hidden = true; jAbort = null; }
+  });
+  $('jStop').addEventListener('click', () => { if (jAbort) jAbort.abort(); });
+})();
+$('jFilter').addEventListener('click', e => { const b = e.target.closest('[data-jfit]'); if (b){ jFit = b.dataset.jfit; jobsRender(); } });
+$('jList').addEventListener('click', e => { const b = e.target.closest('[data-jadd]'); if (!b) return; const j = UI.jobs.list[+b.dataset.jadd]; if (!j) return;
+  const k = 'm_'+Date.now(); set('ms', k, {title:(j.company+' '+j.title).slice(0,80), cat:'서류', at:j.deadline+'T18:00'}); b.disabled = true; b.textContent = '일정에 넣었습니다';
+  toast('지원 일정에 넣었습니다.', () => { set('ms', k, null); b.disabled = false; b.textContent = '마감일을 일정에 넣기'; }); });
+jobsRender();
 lsLoad(); render(); openTo(location.hash);
 $('sync').textContent = '이 브라우저에 저장 중';
 
