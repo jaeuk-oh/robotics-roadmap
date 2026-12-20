@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .chips span{font-size:13px;padding:4px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
 .res{margin:6px 0 0;padding-left:18px;font-size:15px}
 .res li{margin:3px 0}
-.out{background:var(--soft);border-left:3px solid var(--brick);padding:10px 12px;border-radius:0 6px 6px 0;font-size:15px;margin-top:10px}
+.pout{background:var(--soft);border-left:3px solid var(--brick);padding:10px 12px;border-radius:0 6px 6px 0;font-size:15px;margin-top:10px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 .logf{display:grid;grid-template-columns:minmax(0,9em) minmax(0,6em) minmax(0,1fr) auto;gap:8px;align-items:end}
@@ -316,7 +316,7 @@ button.sm{min-height:34px;font-size:13px;padding:0 12px}
 .hx{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .hx summary{cursor:pointer;color:var(--mute)}
 .qh{font-size:17px;margin:0;flex:1}
-#queueCard{margin-top:4px}
+#queueCard{margin-top:0}
 .queue{display:grid;gap:10px}
 .qi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 16px;border-top:1px solid var(--line)}
 .qi:first-child{border-top:1px solid var(--line)}
@@ -372,7 +372,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.i
 .jobs li{border:0;border-left:4px solid var(--c,var(--gray3));border-radius:10px}
 .jf button{background:var(--fill);color:var(--ink);border:0;font-weight:500}.jf button[aria-pressed=true]{background:var(--brick);color:#fff}
 .chips span{background:var(--fill);border:0;font-size:13px}
-.out{background:var(--soft);border-left:0;border-radius:10px;padding:12px 14px}
+.pout{background:var(--soft);border-left:0;border-radius:10px;padding:12px 14px}
 .phz{border-top:1px solid var(--line)}
 th{border-top:0;border-bottom:1px solid var(--line);font-weight:600;font-size:13px}
 .g .seg{background:var(--gray3);color:var(--ink);border-radius:6px;font-weight:500}.g .seg.cur{background:var(--brick);color:#fff}
@@ -411,12 +411,31 @@ h2{margin-bottom:16px}h3{margin-bottom:8px}
 @media(max-width:600px){#jKeyForm input{flex:1 1 100%!important}#jKeyForm button{flex:1}.lctl select{flex:1 1 100%}.lctl #jGo{flex:1}}
 .day.sd em{color:rgb(255 255 255/.85)}.day.sd .hr{background:#fff;color:var(--brick)}
 .rules{padding:16px}.rules p+p{margin-top:8px}
-.out{margin-top:12px}
+.pout{margin-top:12px}
 .phz>summary{padding:16px 0}
 .phase{gap:24px;padding-bottom:24px}
 .tasks li{padding:12px 0;align-items:flex-start}.tasks input[type=checkbox]{margin-top:1px}
 .qi{padding:12px 16px}
 .tree .dot{align-self:start;margin-top:.5em}
+
+/* 정렬 점검 (v4.2) */
+.pside{display:grid;gap:16px;margin-top:12px}
+.hcard{display:flex;flex-direction:column}
+.hcard .hfoot{margin-top:auto;padding-top:16px}
+.dcard form{flex:1;display:flex;flex-direction:column}.dcard form>button{margin-top:auto;align-self:flex-start}
+@media(min-width:901px){
+  .grid{grid-template-areas:"t1 t2" "hero side" "queue .";align-items:stretch;row-gap:16px}
+  .act,.pri{display:contents}
+  .act>.zt{grid-area:t1}.pri>.zt{grid-area:t2}
+  #hero{grid-area:hero;display:flex;flex-direction:column}#hero>.card{flex:1}
+  .pside{grid-area:side;display:flex;flex-direction:column}#dlCard{flex:1}
+  #queueCard{grid-area:queue}
+}
+.sk{width:calc(100% + 16px);margin-inline:-8px}
+.mx th:not(:first-child){text-align:center}
+.pj>p.pjd{margin:auto 0 0}
+#jMsg:not(:empty){margin:10px 0 0}
+.qadd input{background:var(--panel)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -464,6 +483,7 @@ h2{margin-bottom:16px}h3{margin-bottom:8px}
     </div>
     <div class="pri">
       <h2 class="zt">무엇이 가장 중요한가</h2>
+      <div class="pside">
       <section class="card" id="skillCard" aria-labelledby="skH">
         <div class="ch" style="margin-bottom:2px"><h2 id="skH">취업 필수 역량 우선순위 (Skill Gap)</h2><button class="ghost sm" type="button" id="skMore"></button></div>
         <p class="mute small" style="margin:0 0 8px">목표 역량 대비 현재 수준 · 누르면 관련 할 일만 봅니다</p>
@@ -483,6 +503,7 @@ h2{margin-bottom:16px}h3{margin-bottom:8px}
           <ul class="msall" id="msAll"></ul>
         </details>
       </section>
+      </div>
     </div>
   </div>
 </main>
@@ -828,7 +849,7 @@ function render(){
     return '<div class="g"><span class="nm">'+esc(p.name)+'</span><div class="lane"><a href="#'+p.id+'" class="seg'+(p===ph?' cur':'')+'" style="left:'+L+'%;width:'+W+'%">'+s+'–'+e+'주</a><span class="now" style="left:'+nowPct+'%"></span></div></div>'; }).join('');
 
   renderPrj();
-  $('phases').innerHTML = P.map(p => { const [b,a] = phPct(p); return '<details class="phz" id="'+p.id+'"'+(UI.ph[p.id] ?? (p===ph) ? ' open' : '')+'><summary><h3>'+esc(p.name)+'</h3><span class="when">'+realWk(p.s)+'–'+realWk(p.e)+'주차</span><span class="pp">'+b+'/'+a+' 완료'+(p===ph?' · 지금 단계':'')+'</span></summary><article class="phase"><div><p>'+esc(p.goal)+'</p><div class="chips">'+p.topics.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="mute small">자료</div><ul class="res">'+p.res.map(([a,u])=>'<li><a href="'+u+'" target="_blank" rel="noopener">'+esc(a)+'</a></li>').join('')+'</ul><div class="out"><b>결과물</b> · '+esc(p.out)+'</div></div><ul class="tasks">'+
+  $('phases').innerHTML = P.map(p => { const [b,a] = phPct(p); return '<details class="phz" id="'+p.id+'"'+(UI.ph[p.id] ?? (p===ph) ? ' open' : '')+'><summary><h3>'+esc(p.name)+'</h3><span class="when">'+realWk(p.s)+'–'+realWk(p.e)+'주차</span><span class="pp">'+b+'/'+a+' 완료'+(p===ph?' · 지금 단계':'')+'</span></summary><article class="phase"><div><p>'+esc(p.goal)+'</p><div class="chips">'+p.topics.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="mute small">자료</div><ul class="res">'+p.res.map(([a,u])=>'<li><a href="'+u+'" target="_blank" rel="noopener">'+esc(a)+'</a></li>').join('')+'</ul><div class="pout"><b>결과물</b> · '+esc(p.out)+'</div></div><ul class="tasks">'+
     p.t.slice().sort((x,y)=>x[0]-y[0]).map(x=>li(x[3], x[1], realWk(x[0])+'주차 · '+tagOf(x[3], p.id), false)).join('')+'</ul></article></details>'; }).join('');
 
   const L = Object.entries(S.logs).sort((a,b)=> b[1].date.localeCompare(a[1].date) || b[0].localeCompare(a[0]));
@@ -869,7 +890,7 @@ function renderPrj(){
     return '<article class="pj"><div class="pjh"><b>'+esc(pj.when)+'</b><h3>'+esc(pj.name)+'</h3><span class="small mute">'+d+'/'+all.length+' 완료</span></div><p class="small" style="margin:0">'+esc(pj.goal)+'</p>'+
       '<ul class="tree">'+pj.nodes.map(([a,b,ids]) => { const k = ids.filter(isDone).length, st = k === ids.length ? 'ok' : k ? 'go' : '';
         return '<li class="'+st+'"><span class="dot" aria-hidden="true"></span><span><b>'+esc(a)+'</b> <span class="mute">'+esc(b)+'</span></span><span class="small mute">'+(st==='ok'?'완료':st==='go'?k+'/'+ids.length:'예정')+'</span></li>'; }).join('')+'</ul>'+
-      '<p class="small mute" style="margin:0"><b style="color:var(--ink)">완료 기준</b> · '+esc(pj.done)+'</p></article>'; }).join('');
+      '<p class="small mute pjd"><b style="color:var(--ink)">완료 기준</b> · '+esc(pj.done)+'</p></article>'; }).join('');
 }
 const phPct = p => { const b = p.t.filter(x=>isDone(x[3])).length; return [b, p.t.length, Math.round(b/p.t.length*100)]; };
 const wkTasks = w => TASKS.filter(t => realWk(t.w) === w);
