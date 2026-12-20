@@ -388,6 +388,35 @@ th{border-top:0;border-bottom:1px solid var(--line);font-weight:600;font-size:13
 @media(prefers-reduced-motion:no-preference){.tasks input[type=checkbox],.msteps input[type=checkbox]{transition:background-color .15s,border-color .15s}}
 .tree{border-left-color:var(--line)}.tree li.ok .dot{border-color:var(--green);background:var(--green)}
 .rules,.goalbox{border-radius:10px}
+/* ===== HIG 디테일: 8pt 간격, 정렬, 휴대폰 배치 ===== */
+.band{padding-block:clamp(32px,4vw,48px)}
+.sec[open]>summary{margin-bottom:16px}
+h2{margin-bottom:16px}h3{margin-bottom:8px}
+.card{padding:20px}.kpi,.trk,.pj,.stp{padding:16px}.live{padding:20px}
+@media(max-width:600px){.card,.live{padding:16px}}
+.grid,.act,.pri{gap:16px}
+.g,.axis{grid-template-columns:minmax(7rem,13rem) minmax(0,1fr)}
+.axis{font-size:13px}
+.icon .dot[hidden]{display:none}
+.hfoot{align-items:center}
+.hfoot .hmeta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.hfoot .hmeta>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+@media(max-width:600px){.hfoot{flex-direction:column;align-items:stretch}.hfoot .hmeta{flex-direction:column;align-items:flex-start;gap:6px}.hfoot .hmeta>span{white-space:normal}.hfoot .btnp{justify-content:center}}
+.trk,.pj{display:flex;flex-direction:column;gap:8px}.trk>*,.pj>*{margin:0}
+.trk>p:last-child,.pj>p:last-child{margin-top:auto;padding-top:8px}
+@media(min-width:900px){.pj>p:nth-of-type(1){min-height:calc(2em*1.47)}}
+.tree li{padding-block:6px}
+.lhead{align-items:flex-start}
+#jKeyForm{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){#jKeyForm input{flex:1 1 100%!important}#jKeyForm button{flex:1}.lctl select{flex:1 1 100%}.lctl #jGo{flex:1}}
+.day.sd em{color:rgb(255 255 255/.85)}.day.sd .hr{background:#fff;color:var(--brick)}
+.rules{padding:16px}.rules p+p{margin-top:8px}
+.out{margin-top:12px}
+.phz>summary{padding:16px 0}
+.phase{gap:24px;padding-bottom:24px}
+.tasks li{padding:12px 0;align-items:flex-start}.tasks input[type=checkbox]{margin-top:1px}
+.qi{padding:12px 16px}
+.tree .dot{align-self:start;margin-top:.5em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1059,7 +1088,7 @@ function heroCard(m, ahead){
     '<ol class="msteps">'+m.steps.map((s,i) => '<li class="'+(m.st[i]?'dn':'')+'"><input type="checkbox" id="hs'+i+'" data-step="'+esc(m.id)+'" data-i="'+i+'"'+(m.st[i]?' checked':'')+'><label for="hs'+i+'">'+esc(s)+'</label></li>').join('')+'</ol>'+
     (m.custom ? '' : '<details class="hx"><summary>+ 세부 단계 추가</summary><form class="addstep" data-addstep="'+esc(m.id)+'"><input maxlength="80" placeholder="예: Joint 파라미터 설정" aria-label="세부 단계 추가"><button type="submit" class="ghost sm">추가</button></form></details>')+
     (od ? '<div class="hx">마감이 지났습니다. <button class="ghost sm" type="button" data-resched="'+esc(m.id)+'">오늘 일정으로 재배치</button><button class="ghost sm" type="button" data-skip="'+esc(m.id)+'">건너뛰기</button></div>' : '')+
-    '<div class="hfoot"><div class="hmeta">'+IC.cube+esc(m.ph.topics.slice(0,2).join(' · '))+' · '+IC.clip+esc(PROJ[m.ph.id]||'')+(m.custom ? '' : ' · '+IC.clock+'약 '+fmtM(m.est))+'</div>'+
+    '<div class="hfoot"><div class="hmeta"><span>'+IC.cube+esc(m.ph.topics.slice(0,2).join(' · '))+'</span><span>'+IC.clip+esc(PROJ[m.ph.id]||'')+'</span>'+(m.custom ? '' : '<span>'+IC.clock+'약 '+fmtM(m.est)+'</span>')+'</div>'+
     '<a class="btnp" href="'+esc(ru)+'"'+(ru.startsWith('#')?'':' target="_blank" rel="noopener"')+' title="'+esc(rn)+' 열기">'+IC.play+(m.started ? '실습 이어하기' : '지금 시작')+'</a></div></section>';
 }
 function doneCard(next){
