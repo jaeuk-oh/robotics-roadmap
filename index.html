@@ -489,7 +489,7 @@ h2{margin-bottom:16px}h3{margin-bottom:8px}
 
 <div class="band planh"><div class="wrap"><h2>전체 계획</h2><p class="mute small">필요할 때만 펼쳐 보세요. 열어 둔 상태는 이 브라우저에 기억됩니다.</p>
   <nav class="scroll" aria-label="전체 계획">
-    <a href="#calendar">달력</a><a href="#stepsSec">단계별 목표</a><a href="#jobs">직무 분석</a><a href="#timeline">타임라인</a><a href="#curriculum">커리큘럼</a><a href="#log">공부 기록</a><a href="#gear">장비</a><a href="#me">내 수준</a>
+    <a href="#calendar">달력</a><a href="#stepsSec">단계별 목표</a><a href="#jobs">직무 분석</a><a href="#timeline">타임라인</a><a href="#curriculum">커리큘럼</a><a href="#log">공부 기록</a><a href="#gear">장비</a>
   </nav></div></div>
 
 <section class="band" id="calendar">
@@ -652,21 +652,6 @@ h2{margin-bottom:16px}h3{margin-bottom:8px}
   </div>
 </section>
 
-<section class="band" id="me" style="background:var(--panel)">
-  <div class="wrap cols">
-    <div>
-      <h2>지금 수준에서 출발합니다</h2>
-      <p>Python, FastAPI, LLM 앱, pytest, CI, AWS Lambda로 만든 프로젝트가 7개 있습니다. AI 결과를 여러 번 돌려 편차를 재고 코드로 다시 검증해 온 습관은, 로봇 정책을 시드별 성공률로 평가하는 일과 같은 종류의 일입니다. 이 습관은 모든 프로젝트에서 성공률·지연·비용을 숫자로 남기는 원칙으로 이어집니다.</p>
-      <p>백엔드 실무 경력은 없어서, 백엔드를 요구하는 데이터·플랫폼 직무 대신 국내 로봇 SW 신입을 1차 목표로 잡았습니다. 리눅스, ROS 2, MoveIt 2, 실물 로봇은 과정(1~4단계)에서 익힙니다. AI가 짠 코드는 한 줄씩 설명할 수 있을 때만 커밋합니다.</p>
-      <p>수학은 기본과 탄탄 사이인데 과정에서 다루지 않으므로, 과정 전 0단계에서 FK/IK와 야코비안까지 다집니다. C++은 C를 흐릿하게 기억하는 상태라서 수료 후 P2에서 실물 팔을 C++로 움직이며 익히고, 기초 트랙으로 따로 다집니다. ROS 2와 실물 로봇은 처음입니다.</p>
-    </div>
-    <div>
-      <h3>현재 수준 (100 = 1차 목표 직무 수준)</h3>
-      <div class="gap" id="gapRows"></div>
-    </div>
-  </div>
-</section>
-
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="undo" type="button">되돌리기</button></div>
 
 <script>
@@ -770,7 +755,6 @@ const P = [
 ];
 const WG = ["신입 공고 15개 모아 필수 요건 표 만들기, 1차 목표 직무 확정 · 과정 문의: 수강료·국비, 평일 수업 시간, 맥 수강 가능 여부, 실물 로봇 사용 시간, 취업 지원 · P1·P2·P3 완료 기준과 역산 트리 초안 쓰기 (가장 아래 칸에 아는 것·모르는 것 표시)", "맥 환경: uv·Git·MuJoCo 설치, UTM에 우분투 VM 만들기 (과정 1주차 대비) · Python·NumPy 복습: 배열, 브로드캐스팅, 클래스", "선형대수 복습: 손으로 예제 풀기 · 회전행렬·쿼터니언·동차변환 함수 구현 + pytest", "6축 팔 FK 구현, MuJoCo 결과와 비교", "야코비안과 수치적 IK, MuJoCo 팔이 목표점 따라가기 · 원리 정리: FK/IK·야코비안을 면접 답변처럼 쓰기", "과정 OT·환경 세팅: 우분투, Git, Python, ROS 2 기초", "ROS 2 기초 실습 (설 연휴 주간, 토요일 휴강)", "ROS 2 심화: 노드·토픽·서비스·액션·launch 직접 짜 보기 · 배운 것 3줄 정리 + 실습 코드 GitHub 정리 · 기초: tf2를 쓰며 동차변환을 손으로 다시 풀기 (1시간, AI 없이)", "SLAM / Nav2 이론과 실습", "MoveIt 2: 사전 준비 때 만든 IK와 결과 비교 · 기초: MoveIt 결과로 자코비안·특이점 복습 (1시간)", "비전 · LLM 이론과 실습 · 기초: 핀홀 카메라 모델과 캘리브레이션 행렬 (1시간)", "OMX 모방학습: 시연 수집 → 학습 → 성공률 기록 · 모방학습 원리 정리: BC, 액션 청크(ACT) 3줄 정리", "미니 ① 두산 로봇팔: 범위와 완료 기준 정하기", "두산 로봇팔 결과 정리: 영상, 측정값, 실패 원인", "미니 ② 자율주행: 범위와 완료 기준 정하기 · 기초: SLAM에 쓰이는 확률, 1차원 칼만 필터 예제 (1시간)", "자율주행 결과 정리: 영상, 측정값, 실패 원인", "미니 ③ OMX 모방학습팔: 시연 수집과 학습", "OMX 결과 정리: 성공률, 실패 유형, 데이터 품질 · 기초: BC의 분포 이동이 왜 생기는지 한 문단으로 (1시간)", "파이널 주제를 P1 픽앤플레이스로: 물체 3종, 위치 무작위, 카메라로 찾아 집어 옮기기", "설계: 내가 맡을 모듈과 측정 지표(20회 성공률·지연)를 문서로 못 박기", "구현 1차 · 기초: 면접 질문 \"회전 표현 4가지의 장단점\"에 AI 없이 답하기", "구현 2차 + 평가 실험 · SO-101 구매 확정·주문 (P2·P3에 필수, 25주차 조립)", "결과 분석과 발표 자료", "최종 발표·수료 + P1 글 초안 (실패 기록 2개, 기술 흐름 메모)", "SO-101 조립·캘리브레이션, LeRobot 원격조종으로 동작 확인 · 기초 C++: 타입, 참조·포인터, 클래스 (learncpp, AI 없이) · 기초: C++ 2시간 + 코딩 테스트 1시간", "CMake 프로젝트 + GoogleTest 뼈대, RAII·스마트 포인터 적용 · 기초: C++ 2시간 + 코딩 테스트 1시간", "Eigen으로 FK/IK 옮기기, 사전 준비 Python 결과와 오차 비교 · 기초: C++ 2시간 + 코딩 테스트 1시간", "궤적 생성: 사다리꼴 속도·5차 다항식 + 테스트 · 기초: 스마트 포인터·이동 의미론 면접 질문에 답하기 · 기초: C++ 2시간 + 코딩 테스트 1시간", "ros2_control 하드웨어 인터페이스로 SO-101 연결 · 기초: C++ 2시간 + 코딩 테스트 1시간", "실물 구동: 제어 주기 흔들림 측정, Python 대비 속도 비교 · 기초: C++ 2시간 + 코딩 테스트 1시간", "P2 정리: 실패 기록 2개, 기술 흐름 메모, README · 기초: AI 없이 FK 함수 30분 다시 짜기 · 기초: C++ 2시간 + 코딩 테스트 1시간", "과제 정의(컵 옮기기)와 시연 수집 설계, 카메라 고정 · 기초: C++ 2시간 + 코딩 테스트 1시간", "직접 시연 50회 수집 + 데이터 품질 검사 스크립트 · 기초: C++ 2시간 + 코딩 테스트 1시간", "PyTorch 학습 루프·트랜스포머: ACT에 필요한 만큼만 · 기초: BC·분포 이동·DAgger를 면접 답변처럼 쓰기 · 기초: C++ 2시간 + 코딩 테스트 1시간", "ACT 학습 (Colab·클라우드 GPU) · 기초: C++ 2시간 + 코딩 테스트 1시간", "평가 하네스: 실물 20회 성공률, 추론 시간, 실패 영상 저장 · 기초: C++ 2시간 + 코딩 테스트 1시간", "실패 분석 → 데이터 보강 → 다시 학습 · 기초: 코딩 테스트 3시간", "카메라 좌표 → 로봇 좌표, 물체 3D 위치 (P1 코드 재사용) · 기초: 코딩 테스트 모의 1회 (90분) · 기초: 코딩 테스트 3시간", "키포즈 + MoveIt 2 경로, 잡기는 ACT로 넘기기 · 기초: 코딩 테스트 3시간", "하이브리드 실물 20회 평가 · 기초: 코딩 테스트 3시간", "ACT 단독 vs 하이브리드: 성공률·지연·비용 비교표 · 기초: 코딩 테스트 3시간", "선택: Claude API로 작업 계획 세우기 또는 SmolVLA 파인튜닝 · 기초: 코딩 테스트 3시간", "P3 정리: 실패 기록, 기술 흐름 메모 (BC → ACT → VLA → 하이브리드) · 기초: 코딩 테스트 3시간", "프로젝트 글 3개 (P1·P2·P3), 실패부터 쓰기 · 기초: 코딩 테스트 3시간", "GitHub 정리, 데모 영상 3개 · 기초: 코딩 테스트 3시간", "딥다이브 연습: 프로젝트마다 10분 설명 · 기초: 면접 질문 은행 30개에 답하기 · 기초: 코딩 테스트 3시간", "공고 다시 확인 + 이력서 맞춤 · 기초: 코딩 테스트 3시간", "지원 시작 · 기초: 코딩 테스트 3시간", "기술 면접 모의 + 코딩 테스트 실전 · 기초: 코딩 테스트 3시간", "지원 결과 회고, 다음 분기 계획 · 기초: 코딩 테스트 3시간"];
 const TASKS = P.flatMap(p => p.t.map(([w,text,imp,id]) => ({id, w, text, p:p.id, imp})));
-const GAP = [['Python',15],['백엔드·데이터 파이프라인',15],['로봇 수학',45],['딥러닝 학습',30],['C++',5],['ROS 2',0],['모방·강화학습',5],['실물 로봇',0]];
 
 const MX = [
  ['엔비디아 로보틱스 연구직','●','○','●','●','●','●','','','박사'],
@@ -853,7 +837,6 @@ function render(){
   const tot = Object.values(S.logs).reduce((a,v)=>a+(+v.h||0),0);
   const lh = document.querySelector('#log .hint'); if (lh) lh.textContent = '누적 '+fmtH(tot)+' · 이번 주 '+fmtH(sumWeek(w))+' / '+tgt+'시간 · 기록 '+Object.keys(S.logs).length+'개';
 
-  $('gapRows').innerHTML = GAP.map(([a,v]) => '<div><span>'+a+'</span><div class="bar" style="margin:0"><i style="width:'+v+'%"></i></div></div>').join('') + '<p class="mute small" style="margin-top:6px">인터뷰와 기존 포트폴리오로 잡은 출발점입니다. 단계를 마칠수록 채워집니다.</p>';
 }
 const HUE = [230,205,25,265,185,325,45,150,5,95];
 const md = d => (d.getMonth()+1)+'/'+d.getDate();
@@ -1219,7 +1202,7 @@ $('lDate').value = today();
 
 $('mx').innerHTML = MX.map(r => '<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
 $('src').innerHTML = SRC.map(([a,u]) => '<li><a href="'+u+'" target="_blank" rel="noopener">'+esc(a)+'</a></li>').join('');
-const SEC = {calendar:'', stepsSec:'', jobs:'1차 목표 로봇 SW 엔지니어 신입 · 공고 비교', timeline:'8단계 50주 일정과 오늘 위치', curriculum:'핵심 프로젝트 3개와 역산 트리 · 단계별 과제', log:'', gear:'과정 장비로 먼저 · SO-101은 22주차에 주문', me:'출발점 수준 8개 항목'};
+const SEC = {calendar:'', stepsSec:'', jobs:'1차 목표 로봇 SW 엔지니어 신입 · 공고 비교', timeline:'8단계 50주 일정과 오늘 위치', curriculum:'핵심 프로젝트 3개와 역산 트리 · 단계별 과제', log:'', gear:'과정 장비로 먼저 · SO-101은 22주차에 주문'};
 for (const [id, hint] of Object.entries(SEC)){
   const sec = $(id), wrap = sec.querySelector('.wrap'), h2 = sec.querySelector('h2');
   const d = document.createElement('details'); d.className = 'sec'; d.dataset.k = id; d.open = !!UI.sec[id];
