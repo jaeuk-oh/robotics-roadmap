@@ -436,6 +436,42 @@ h2{margin-bottom:16px}h3{margin-bottom:8px}
 .pj>p.pjd{margin:auto 0 0}
 #jMsg:not(:empty){margin:10px 0 0}
 .qadd input{background:var(--panel)}
+
+/* v5: 처음 설정 · 완료 기록 · 주간 점검 · 백업 */
+.setb{display:flex;gap:8px;flex-wrap:wrap}
+.bk{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.bk>b{font-size:14px}
+#pace:empty{display:none}
+.zt{flex-wrap:wrap;row-gap:6px}#pace .tg{font-size:12px;font-weight:600}
+.obs{list-style:none;display:flex;gap:6px;margin:6px 0 14px;padding:0;flex-wrap:wrap}
+.obs li{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);background:var(--fill);border-radius:99px;padding:4px 10px 4px 4px}
+.obs li span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--gray3);color:#fff;font-size:12px;font-weight:700}
+.obs li[aria-current]{color:var(--ink);font-weight:600}.obs li[aria-current] span{background:var(--brick)}
+.obs li.ok span{background:var(--green)}
+.obc h3{margin:0 0 10px}
+#obF{display:flex;flex-direction:column;gap:12px}
+.obo{display:grid;gap:8px}
+.obo label{color:var(--ink);display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--fill);cursor:pointer;border:2px solid transparent}
+.obo label:has(input:checked){border-color:var(--brick);background:color-mix(in srgb,var(--brick) 6%,var(--panel))}
+.obo input{margin-top:3px;accent-color:var(--brick)}
+.obo label>span{display:grid;gap:2px}
+.obg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.obg label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.obg input,.obg select{min-height:40px;font-size:15px}
+@media(max-width:600px){.obg{grid-template-columns:minmax(0,1fr)}}
+.obpv{list-style:none;margin:0;padding:12px 14px;border-radius:12px;background:var(--fill);display:grid;gap:6px;font-size:14px}
+.obpv li{display:flex;justify-content:space-between;gap:12px}.obpv li span{text-align:end}
+.obw{margin:0;font-size:14px;color:var(--ambt);background:color-mix(in srgb,var(--amber) 12%,var(--panel));border-radius:10px;padding:10px 12px}
+.obn{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
+.dcard.obc form>button{align-self:auto}
+.qlc,.wkr{display:grid;gap:10px;margin-bottom:16px;border-left:4px solid var(--green)}
+.wkr{border-left-color:var(--brick)}
+.qlb{display:flex;gap:8px;flex-wrap:wrap}
+.wkh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.wks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wks li{background:var(--fill);border-radius:10px;padding:8px 10px;display:grid;gap:2px}.wks span{font-size:12px;color:var(--mute)}.wks b{font-size:15px}
+@media(max-width:600px){.wks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){#hero>.qlc,#hero>.wkr{flex:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -457,14 +493,19 @@ h2{margin-bottom:16px}h3{margin-bottom:8px}
   </div>
   <div class="pop" id="bellPop" hidden></div>
   <div class="pop" id="setPop" hidden>
-    <label for="start">시작일<input type="date" id="start"></label>
+    <label for="begin">내 시작일<input type="date" id="begin"></label>
+    <label for="course">과정 개강일<input type="date" id="course"></label>
     <label for="hours">주당 공부 시간<select id="hours">
       <option value="10">10시간 · 약 15개월</option>
       <option value="15">15시간 · 약 12개월</option>
       <option value="20">20시간 · 약 10개월</option>
       <option value="40">40시간 · 약 8개월</option>
     </select></label>
-    <button class="ghost" type="button" id="rediag">역량 진단 다시 하기</button>
+    <p class="small mute" id="setNote" style="margin:0"></p>
+    <div class="setb"><button class="ghost sm" type="button" id="rediag">역량 진단 다시 하기</button><button class="ghost sm" type="button" id="replan">계획 다시 설정</button></div>
+    <div class="bk"><b>백업</b><span class="small mute" id="bkAt"></span>
+      <div class="setb"><button class="ghost sm" type="button" id="bkOut">파일로 내보내기</button><button class="ghost sm" type="button" id="bkPick">파일에서 불러오기</button><input type="file" id="bkIn" accept=".json,application/json" hidden></div>
+      <p class="small" id="bkMsg" style="margin:0"></p></div>
     <p class="sync" id="sync2"></p>
   </div>
 </header>
@@ -472,7 +513,7 @@ h2{margin-bottom:16px}h3{margin-bottom:8px}
 <main class="band" id="main">
   <div class="wrap grid">
     <div class="act">
-      <h2 class="zt">오늘 반드시 해야 할 일 <span class="zc" id="zCount"></span></h2>
+      <h2 class="zt">오늘 반드시 해야 할 일 <span class="zc" id="zCount"></span><span id="pace"></span></h2>
       <div id="hero"></div>
       <section id="queueCard" aria-labelledby="qH">
         <div class="ch"><h3 id="qH" class="qh">우선순위 대기열</h3><span id="qFilter"></span></div>
@@ -571,16 +612,16 @@ h2{margin-bottom:16px}h3{margin-bottom:8px}
       <div class="trk"><b>지금은 제외</b><h3>연구 과학자</h3><p class="small">박사 학위와 RSS·CoRL·ICRA 논문을 요구합니다. 대학원 진학을 정할 때 다시 봅니다.</p><p class="small mute">예: 엔비디아 GEAR·Isaac 연구직, BD 강화학습 연구직</p></div>
     </div>
     <div class="live" id="live">
-      <div class="lhead"><div><h3>최신 공고 찾기</h3><p class="small mute" style="margin:4px 0 0">Claude가 지금 웹을 검색해 국내 공고를 모으고, 이 계획 기준으로 언제 지원할 수 있는지 나눕니다.</p></div>
+      <div class="lhead"><div><h3>최신 공고 찾기</h3><p class="small mute" style="margin:4px 0 0">AI가 웹을 검색해 국내 공고를 매주 월요일 모으고, 공고 요건 기준으로 언제 지원할 수 있는지 나눕니다.</p></div>
         <div class="lctl"><select id="jFocus" aria-label="찾을 직무"><option value="sw">로봇 SW 신입</option><option value="pai">로봇 학습·피지컬 AI</option><option value="data">로봇 데이터·플랫폼</option></select><button type="button" id="jGo">공고 찾기</button><button type="button" class="ghost" id="jStop" hidden>취소</button></div></div>
       <p class="small" id="jMsg" role="status"></p>
       <details class="akey" id="jKeyBox" hidden><summary id="jKeySum">API 키 연결</summary>
-        <p class="small mute" style="margin:0 0 8px">claude.ai 밖(GitHub Pages 등)에서는 Anthropic API 키로 검색합니다. 키는 platform.claude.com의 API Keys에서 만들 수 있고, 이 브라우저에만 저장되어 Anthropic API로만 보냅니다. 공용 PC에서는 넣지 말고, 콘솔에서 월 사용 한도를 걸어 두세요. 검색 한 번에 보통 몇백 원이 듭니다.</p>
-        <form class="lctl" id="jKeyForm"><input type="password" id="jKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." aria-label="Anthropic API 키" style="flex:1 1 220px"><button type="submit">저장</button><button type="button" class="ghost" id="jKeyDel">키 지우기</button></form>
+        <p class="small mute" style="margin:0 0 8px">공고는 매주 월요일 자동으로 모아 둡니다. 그 사이에 바로 다시 찾고 싶을 때만 키를 넣으세요. OpenAI(sk-…) 또는 Anthropic(sk-ant-…) API 키를 쓸 수 있고, 키는 이 브라우저에만 저장되어 해당 회사 API로만 보냅니다. 공용 PC에서는 넣지 말고, 콘솔에서 월 사용 한도를 걸어 두세요. 검색 한 번에 보통 몇십~몇백 원이 듭니다.</p>
+        <form class="lctl" id="jKeyForm"><input type="password" id="jKey" autocomplete="off" spellcheck="false" placeholder="sk-... 또는 sk-ant-..." aria-label="OpenAI 또는 Anthropic API 키" style="flex:1 1 220px"><button type="submit">저장</button><button type="button" class="ghost" id="jKeyDel">키 지우기</button></form>
       </details>
       <div class="jf" id="jFilter" hidden></div>
       <ul class="jobs" id="jList"></ul>
-      <p class="small mute" id="jNote" hidden>검색 결과는 Claude가 웹에서 찾아 정리한 것이라 빠지거나 틀린 내용이 있을 수 있습니다. 지원 전에 공고 원문을 꼭 확인하세요.</p>
+      <p class="small mute" id="jNote" hidden>검색 결과는 AI가 웹에서 찾아 정리한 것이라 빠지거나 틀린 내용이 있을 수 있습니다. 지원 전에 공고 원문을 꼭 확인하세요.</p>
     </div>
     <h3 style="margin-top:28px">공고별 요구 기술</h3>
     <p class="mute small">● 필수 ○ 우대. 공고 원문이나 채용 사이트 요약에 적힌 것만 표시했습니다. 공고는 자주 바뀌니 지원 전에 원문을 다시 확인하세요.</p>
@@ -819,16 +860,27 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const pad = n => String(n).padStart(2,'0');
 const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
-const V3START = '2026-12-21'; /* 과정 시작(2027-01-26)이 6주차가 되도록 맞춘 시작일 */
+const V3START = '2026-12-21'; /* 과정 시작(2027-01-26)이 6주차가 되도록 맞춘 1주차 */
+const COURSE0 = '2027-01-26', COURSE_LEN = 130, PRE = 5; /* 과정 개강일 기본값, 개강~수료 일수, 사전 준비 기본 주 수 */
+const addD = (s, n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const monOf = s => { const d = parse(s); d.setDate(d.getDate() - (d.getDay()+6)%7); return ymd(d); };
+const anchorOf = course => addD(monOf(course), -PRE*7); /* 1주차 월요일 = 개강 주 월요일 5주 전 */
+const clampBegin = (b, course) => { const an = anchorOf(course), mx = addD(an, (PRE-1)*7); b = monOf(b); return b < an ? an : b > mx ? mx : b; };
+const courseOf = () => S.settings.course || COURSE0;
 const nextMon = () => { const d = new Date(); d.setHours(0,0,0,0); const k = (8 - d.getDay()) % 7; d.setDate(d.getDate() + k); return ymd(d); };
 
 let S = {settings:{start:V3START, hours:15, v:3}, done:{}, logs:{}, todos:{}, plan:null, ms:{}};
 let store = null, col = null, last = null;
 
 const scale = () => BASEH / S.settings.hours;
-const total = () => FIX + Math.max(1, Math.round((BASE - FIX) * scale()));
-const realWk = w => w <= FIX ? w : FIX + Math.max(1, Math.ceil((w - FIX) * scale() - 1e-9));
+const slip = () => S.settings.slip || 0; /* 수료 뒤 단계를 늦춘 주 수 */
+const total = () => FIX + Math.max(1, Math.round((BASE - FIX) * scale())) + slip();
 const wkOf = dstr => Math.floor((parse(dstr) - parse(S.settings.start)) / 6048e5) + 1;
+/* 내 시작 주차: 늦게 시작하면 사전 준비(1~5주)가 남은 주에 몰립니다. 과정(6~24주)은 개강일에 고정 */
+const bw = () => S.settings.begin ? Math.min(PRE, Math.max(1, wkOf(S.settings.begin))) : 1;
+const realWk = w => { if (w <= PRE){ const b = bw(); return b + Math.floor((w-1)*(PRE+1-b)/PRE); }
+  return w <= FIX ? w : FIX + Math.max(1, Math.ceil((w - FIX) * scale() - 1e-9)) + slip(); };
+const isBefore = () => S.settings.begin ? today() < S.settings.begin : wkOf(today()) < 1;
 const today = () => ymd(new Date());
 const curWk = () => Math.min(total(), Math.max(1, wkOf(today())));
 const wkStart = w => { const d = parse(S.settings.start); d.setDate(d.getDate() + (w-1)*7); return d; };
@@ -837,8 +889,8 @@ const wkGoal = w => { const g = []; for (let b = 1; b <= BASE; b++) if (realWk(b
 const isDone = id => !!(S.done[id] && S.done[id].done);
 
 function render(){
-  $('start').value = S.settings.start; $('hours').value = String(S.settings.hours);
-  const T = total(), w = curWk(), before = wkOf(today()) < 1, ph = phaseAt(w);
+  renderSet();
+  const T = total(), w = curWk(), before = isBefore(), ph = phaseAt(w);
   renderTop(T, w, before, ph);
   const tgt = S.settings.hours;
 
@@ -994,10 +1046,10 @@ function linkFor(m){
 }
 
 function renderTop(T, w, before, ph){
-  if (selW === null) selW = w;
-  if (!selD) selD = before ? S.settings.start : today();
+  if (selW === null) selW = before ? bw() : w;
+  if (!selD) selD = before ? (S.settings.begin || S.settings.start) : today();
   if (!calM){ const d = parse(selD); calM = new Date(d.getFullYear(), d.getMonth(), 1); }
-  const {q, ahead} = queueList(before ? 1 : w);
+  const {q, ahead} = queueList(before ? bw() : w);
   ensurePlan(q);
   // header
   $('hDate').textContent = dlabel(parse(today()));
@@ -1008,17 +1060,22 @@ function renderTop(T, w, before, ph){
   $('ringFg').style.strokeDashoffset = 94.25 * (1 - (ps.length ? pd/ps.length : 0));
   // bell
   const ov = q.filter(m => m.over), soon = msList().filter(x => x.dd <= 2);
-  const n = ov.length + soon.length; $('bellN').hidden = !n; $('bellN').textContent = n;
-  $('bellPop').innerHTML = '<b>알림</b>' + (n ? soon.map(x => '<div class="pi"><span class="tg '+(x.dd<=2?'red':'amb')+'">D-'+x.dd+'</span><span>'+esc(x.v.title)+' · '+esc(x.when)+'</span></div>').join('') +
+  const bkOld = !col && (Object.keys(S.logs).length + Object.keys(S.done).length > 0) && (!UI.bk || Date.now() - UI.bk > 30*864e5);
+  const n = ov.length + soon.length + (bkOld ? 1 : 0); $('bellN').hidden = !n; $('bellN').textContent = n;
+  $('bellPop').innerHTML = '<b>알림</b>' + (bkOld ? '<div class="pi"><span class="tg amb">백업</span><span>'+(UI.bk ? '마지막 백업 뒤 30일이 지났습니다.' : '아직 백업하지 않았습니다.')+' 설정(톱니)에서 파일로 내보내 두세요.</span></div>' : '') + (n ? soon.map(x => '<div class="pi"><span class="tg '+(x.dd<=2?'red':'amb')+'">D-'+x.dd+'</span><span>'+esc(x.v.title)+' · '+esc(x.when)+'</span></div>').join('') +
     ov.map(m => '<div class="pi"><span class="tg red">D+'+(-m.dd)+'</span><span>'+esc(m.text)+'</span></div>').join('') : '<span class="mute small">마감이 임박한 일정이나 밀린 할 일이 없습니다.</span>');
   $('sync2').textContent = $('sync').textContent;
   // hero
   const fid = S.plan.focus, hero = q.find(m => m.id === fid) || q[0];
   const allDone = ps.length && pd === ps.length;
-  if (!S.settings.diag) $('hero').innerHTML = diagCard();
+  const pre = (justDone ? qlCard() : '') + (!before && S.settings.begin && w > Math.max(bw(), S.settings.wk || 0) ? wkCard(w) : '');
+  $('pace').innerHTML = paceChip(w, before);
+  if (!S.settings.begin) $('hero').innerHTML = obCard();
+  else if (!S.settings.diag) $('hero').innerHTML = pre + diagCard();
   else if (allDone && !(S.plan.extra)) $('hero').innerHTML = doneCard(hero);
   else if (!hero) $('hero').innerHTML = '<section class="card hcard"><span class="lbl">완료</span><h1 class="ht">50주 계획의 할 일을 모두 마쳤습니다.</h1><p class="mute">놓치면 안 되는 일정에 지원 일정을 넣고 면접을 준비하세요.</p></section>';
   else $('hero').innerHTML = heroCard(hero, ahead);
+  if (pre && S.settings.begin && S.settings.diag) $('hero').insertAdjacentHTML('afterbegin', pre);
   if (winId){ const h = document.querySelector('.hcard'); if (h) h.classList.add('win'); winId = null; }
   // queue
   const rest = q.filter(m => m !== hero), shown = fSkill ? rest.filter(m => m.sk && m.sk.id === fSkill) : rest;
@@ -1099,12 +1156,89 @@ function doneCard(next){
   return '<section class="card hcard" style="border-color:var(--green)"><span class="flag" style="background:var(--green)">오늘 목표 달성</span><h1 class="ht">오늘 할 일을 모두 끝냈습니다.</h1>'+
     (next ? '<p class="mute" style="margin:0 0 4px">다음 최우선 과제</p><p style="margin:0 0 14px"><b>'+esc(next.text)+'</b></p>' : '')+
     '<div class="cta">'+(next ? '<button type="button" id="goMore">다음 과제 미리 시작</button>' : '')+'<a class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink)" href="#curriculum">복습하기</a></div>'+
-    '<p class="mute small" style="margin-top:12px">공부한 시간은 아래 공부 기록이나 달력에서 남길 수 있습니다.</p></section>';
+    (() => { const th = Object.values(S.logs).filter(v => v.date === today()).reduce((a,v) => a + (+v.h||0), 0);
+      return th ? '<p class="mute small" style="margin-top:12px">오늘 '+fmtH(th)+' 기록했습니다.</p>'
+        : '<p class="small" style="margin:16px 0 6px"><b>오늘 공부 시간을 남겨 주세요.</b> 주간 점검에 반영됩니다.</p><div class="qlb">'+[1,2,3,4].map(h => '<button type="button" class="ghost sm" data-ql="'+h+'">'+h+'시간</button>').join('')+'</div>'; })()+'</section>';
 }
+const diagRows = cur => '<div class="dg">'+SK.map(s => { const v0 = cur && cur[s.id] != null ? +cur[s.id] : 0, near = DIAG.reduce((a,b) => Math.abs(b[0]-v0) < Math.abs(a[0]-v0) ? b : a);
+  return '<label>'+esc(s.name)+'<select name="'+s.id+'">'+DIAG.map(([v,l]) => '<option value="'+v+'"'+(v===near[0]?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'; }).join('')+'</div>';
 function diagCard(){
-  return '<section class="card hcard dcard"><span class="flag ind">처음 한 번 · 수준 진단</span><h3>역량별 지금 수준을 골라 주세요</h3><p class="mute small" style="margin:0">고른 값이 역량 점수의 출발점이 되고, 할 일 우선순위에 반영됩니다. 인터뷰 답을 바탕으로 미리 골라 두었습니다.</p>'+
-    '<form id="diagF"><div class="dg">'+SK.map(s => { const near = DIAG.reduce((a,b) => Math.abs(b[0]-s.base) < Math.abs(a[0]-s.base) ? b : a);
-      return '<label>'+esc(s.name)+'<select name="'+s.id+'">'+DIAG.map(([v,l]) => '<option value="'+v+'"'+(v===near[0]?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'; }).join('')+'</div><button type="submit">이대로 시작</button></form></section>';
+  return '<section class="card hcard dcard"><span class="flag ind">역량 진단</span><h3>역량별 지금 수준을 골라 주세요</h3><p class="mute small" style="margin:0">고른 값이 역량 점수의 출발점이 되고, 할 일 우선순위에 반영됩니다.</p>'+
+    '<form id="diagF">'+diagRows(S.lastDiag)+'<button type="submit">이대로 시작</button></form></section>';
+}
+/* ===== 처음 설정: 목표 직무 → 일정 → 수준 ===== */
+const TRACK = {sw:['로봇 SW 엔지니어 신입','ROS 2·C++/Python으로 로봇을 움직이는 일입니다. 학위 조건이 낮아 이 계획의 1차 목표입니다.','추천'],
+  pai:['로봇 학습·피지컬 AI 엔지니어','모방학습·강화학습 정책을 실물에 배포합니다. 석사나 실무 경력을 요구하는 공고가 많습니다.',''],
+  data:['로봇 학습 데이터·평가·플랫폼','데이터 수집·평가 파이프라인을 만듭니다. 백엔드 경력을 요구하는 공고가 많습니다.','']};
+let ob = null;
+function planInfo(course, begin, hours){
+  const an = anchorOf(course), bwk = Math.floor((parse(begin) - parse(an)) / 6048e5) + 1, preN = PRE - Math.max(1, Math.min(PRE, bwk)) + 1;
+  const post = Math.max(1, Math.round((BASE - FIX) * BASEH / hours)), end = parse(addD(an, (FIX + post)*7 - 1));
+  return {an, preN, post, cEnd:parse(addD(course, COURSE_LEN)), end};
+}
+const ymdK = d => d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+function obCard(){
+  const s = S.settings;
+  if (!ob){ const course = s.course || COURSE0;
+    ob = {step:1, track:s.track || 'sw', course, begin:clampBegin(s.begin || nextMon(), course), hours:s.hours || 15, diag:s.diag ? Object.assign({}, s.diag) : null}; }
+  const stp = ['목표','일정','수준'].map((x,i) => '<li'+(ob.step===i+1?' aria-current="step"':'')+(ob.step>i+1?' class="ok"':'')+'><span>'+(i+1)+'</span>'+x+'</li>').join('');
+  let body = '';
+  if (ob.step === 1){
+    body = '<h3>어떤 일을 목표로 하나요?</h3><div class="obo">'+Object.entries(TRACK).map(([k,[a,b,c]]) => '<label><input type="radio" name="track" value="'+k+'"'+(ob.track===k?' checked':'')+'><span><b>'+esc(a)+(c?' <span class="tg ind">'+c+'</span>':'')+'</b><span class="small mute">'+esc(b)+'</span></span></label>').join('')+'</div>'+
+      '<p class="small mute" style="margin:0">어느 쪽이든 50주 커리큘럼은 같습니다. 고른 직무는 공고 찾기의 기본값이 됩니다.</p>';
+  } else if (ob.step === 2){
+    const an = anchorOf(ob.course), mx = addD(an, (PRE-1)*7), I = planInfo(ob.course, ob.begin, ob.hours);
+    body = '<h3>언제, 얼마나 공부하나요?</h3><div class="obg">'+
+      '<label>내 시작일<input type="date" name="begin" value="'+ob.begin+'" min="'+an+'" max="'+mx+'"></label>'+
+      '<label>주당 공부 시간<select name="hours">'+[10,15,20,40].map(h => '<option value="'+h+'"'+(+ob.hours===h?' selected':'')+'>'+h+'시간</option>').join('')+'</select></label>'+
+      '<label>과정 개강일<input type="date" name="course" value="'+ob.course+'"></label></div>'+
+      '<p class="small mute" style="margin:0">주 단위로 계산해서 시작일은 그 주 월요일로 맞춥니다. 개강 1주 전까지 고를 수 있습니다. 과정 기간은 개강일에 고정되고, 사전 준비 기간이 시작일에 맞춰 늘거나 줄어듭니다.</p>'+
+      '<ul class="obpv"><li><b>사전 준비</b><span>'+md(parse(ob.begin))+' 시작 · '+I.preN+'주</span></li>'+
+      '<li><b>패스트캠퍼스 과정</b><span>'+md(parse(ob.course))+' ~ '+md(I.cEnd)+'</span></li>'+
+      '<li><b>수료 뒤 P2·P3·지원</b><span>'+I.post+'주 (주 '+ob.hours+'시간)</span></li>'+
+      '<li><b>예상 완료</b><span>'+ymdK(I.end)+'</span></li></ul>'+
+      (I.preN < PRE ? '<p class="obw">사전 준비가 '+I.preN+'주로 줄어 한 주에 할 과제가 늘어납니다. 버거우면 덜 중요한 과제는 건너뛰고, 과정 중 기초 트랙에서 보충하세요.</p>' : '');
+  } else {
+    body = '<h3>역량별 지금 수준을 골라 주세요</h3><p class="mute small" style="margin:0">고른 값이 역량 점수의 출발점이 되고, 할 일 우선순위에 반영됩니다.'+(ob.diag ? ' 전에 고른 값을 불러왔습니다.' : '')+'</p>'+diagRows(ob.diag);
+  }
+  const nav = '<div class="obn">'+(ob.step > 1 ? '<button type="button" class="ghost" data-ob="prev">이전</button>' : '<span></span>')+
+    (ob.step < 3 ? '<button type="button" data-ob="next">다음</button>' : '<button type="submit">이대로 시작</button>')+'</div>';
+  return '<section class="card hcard dcard obc"><span class="flag ind">처음 한 번 · 계획 설정</span><ol class="obs" aria-label="설정 단계">'+stp+'</ol><form id="obF">'+body+nav+'</form></section>';
+}
+function obRead(){
+  const f = $('obF'); if (!f) return;
+  if (ob.step === 1){ const r = f.querySelector('input[name=track]:checked'); if (r) ob.track = r.value; }
+  if (ob.step === 2){ const c = f.elements.course.value || ob.course; ob.course = c; ob.hours = +f.elements.hours.value; ob.begin = clampBegin(f.elements.begin.value || ob.begin, c); }
+  if (ob.step === 3){ ob.diag = {}; for (const k of SK) ob.diag[k.id] = +f.elements[k.id].value; }
+}
+/* ===== 완료 직후 공부 시간 기록 ===== */
+let justDone = null;
+function qlCard(){
+  const j = justDone, opts = [0.5,1,2,3], best = opts.reduce((a,b) => Math.abs(b*60-j.est) < Math.abs(a*60-j.est) ? b : a);
+  return '<section class="card qlc" aria-live="polite"><div><b>완료: '+esc(j.text)+'</b><p class="small mute" style="margin:2px 0 0">이 과제에 시간을 얼마나 썼나요? 오늘 공부 기록에 남깁니다.</p></div>'+
+    '<div class="qlb">'+opts.map(h => '<button type="button" class="sm'+(h===best?'':' ghost')+'" data-ql="'+h+'">'+fmtM(h*60)+'</button>').join('')+'<button type="button" class="ghost sm" data-ql="0">건너뛰기</button></div></section>';
+}
+/* ===== 주간 점검과 진척도 ===== */
+function lateTasks(w){ return TASKS.filter(t => realWk(t.w) < w && !isDone(t.id) && !(S.done[t.id] && S.done[t.id].skip)); }
+function pace(w){
+  const late = lateTasks(w).length, per = TASKS.length / total(), bh = late ? Math.max(1, Math.round(late / per)) : 0;
+  const end = wkStart(total() + bh); end.setDate(end.getDate() - 1);
+  return {late, bh, end};
+}
+function paceChip(w, before){
+  if (before || !S.settings.begin) return '';
+  const pc = pace(w), tt = '예상 완료 '+ymdK(pc.end);
+  return pc.bh ? '<span class="tg amb" title="'+tt+'">'+pc.bh+'주 늦음 · '+(pc.end.getMonth()+1)+'월 완료 예상</span>' : '<span class="tg grn" title="'+tt+'">계획대로</span>';
+}
+function wkCard(w){
+  const pw = w - 1, ts = wkTasks(pw), dn = ts.filter(t => isDone(t.id)).length, hrs = sumWeek(pw), pc = pace(w);
+  const postCourse = w > realWk(FIX);
+  return '<section class="card wkr"><div class="wkh"><b>지난주('+pw+'주차) 돌아보기</b><span class="small mute">주가 바뀌면 한 번 뜹니다</span></div>'+
+    '<ul class="wks"><li><span>할 일</span><b>'+dn+'/'+ts.length+' 완료</b></li><li><span>공부 시간</span><b>'+fmtH(hrs)+' / '+S.settings.hours+'시간</b></li><li><span>밀린 과제</span><b>'+pc.late+'개</b></li><li><span>예상 완료</span><b>'+ymdK(pc.end)+'</b></li></ul>'+
+    '<div class="qlb">'+(pc.late ? '<button type="button" class="sm" data-wk-act="move">밀린 과제를 이번 주로 옮기기</button>' : '')+
+    (pc.late && postCourse ? '<button type="button" class="ghost sm" data-wk-act="slip">계획 1주 늦추기</button>' : '')+
+    '<button type="button" class="ghost sm" data-wk-act="ok">확인</button></div>'+
+    (pc.late && !postCourse ? '<p class="small mute" style="margin:8px 0 0">과정 기간은 개강일에 묶여 있어 늦출 수 없습니다. 밀린 과제를 이번 주로 옮기거나 덜 중요한 것은 건너뛰세요.</p>' : '')+'</section>';
 }
 
 function renderCal(T, w){
@@ -1116,14 +1250,14 @@ function renderCal(T, w){
   P.forEach((p,i) => { starts[ymd(wkStart(realWk(p.s)))] = i; ends[ymd(phEnd(p))] = i; });
   const td = today(); let h = '';
   for (let r = 0; r < rows; r++){
-    const d0 = new Date(y, m, 1 - off + r*7), wk = wkOf(ymd(d0)), inP = wk >= 1 && wk <= T, pi = inP ? P.indexOf(phaseAt(wk)) : -1;
+    const d0 = new Date(y, m, 1 - off + r*7), wk = wkOf(ymd(d0)), inP = wk >= bw() && wk <= T, pi = inP ? P.indexOf(phaseAt(wk)) : -1;
     let cell;
     if (inP){ const ts = wkTasks(wk), dn = ts.filter(t => isDone(t.id)).length, q = ts.length ? dn/ts.length*100 : 0;
       cell = '<button type="button" class="wkc'+(wk===selW?' sel':'')+'" data-wk="'+wk+'" style="--h:'+HUE[pi]+'" aria-label="'+wk+'주차 할 일 보기"><b>'+wk+'주'+(wk===w?' ·지금':'')+'</b><span class="pn">'+esc(P[pi].name.replace(/^\d+\.\s*/,''))+'</span><span class="wb"><i style="width:'+q+'%"></i></span></button>'; }
     else cell = '<span class="wkc" style="cursor:default"></span>';
     let ds = '';
     for (let c = 0; c < 7; c++){
-      const d = new Date(y, m, 1 - off + r*7 + c), k = ymd(d), dw = wkOf(k), ok = dw >= 1 && dw <= T;
+      const d = new Date(y, m, 1 - off + r*7 + c), k = ymd(d), dw = wkOf(k), ok = dw >= bw() && dw <= T;
       const cls = 'day'+(d.getMonth()!==m?' out':'')+(ok?'':' np')+(k===td?' td':'')+(k===selD?' sd':'');
       let ex = '';
       if (k in starts) ex += '<em>'+starts[k]+'단계 시작</em>';
@@ -1136,7 +1270,7 @@ function renderCal(T, w){
 }
 
 function renderSide(w){
-  const sw = Math.min(total(), Math.max(1, selW)), p = phaseAt(sw), d0 = wkStart(sw), d1 = new Date(d0); d1.setDate(d1.getDate()+6);
+  const sw = Math.min(total(), Math.max(bw(), selW)), p = phaseAt(sw), d0 = wkStart(sw), d1 = new Date(d0); d1.setDate(d1.getDate()+6);
   $('sdWhen').textContent = sw+'주차 · '+md(d0)+'~'+md(d1)+(sw===w?' · 이번 주':'')+' · 공부 '+fmtH(sumWeek(sw))+' / '+S.settings.hours+'시간';
   $('sdTitle').textContent = p.name;
   $('sdGoal').innerHTML = '<b>이번 주 목표</b> · '+esc(wkGoal(sw))+'<br><b>단계 목표</b> · '+esc(p.goal)+'<br><b>결과물</b> · '+esc(p.out);
@@ -1193,9 +1327,12 @@ document.addEventListener('change', e => {
   if (t.matches('input[type=checkbox][data-id]')){
     const id = t.dataset.id;
     if (t.dataset.c === '1'){ const v = Object.assign({}, S.todos[id], {done:t.checked, at:Date.now()}); set('todo', id, v); }
-    else set('done', id, Object.assign({}, S.done[id], {done:t.checked, at:Date.now()}, t.checked ? {} : {st:[]}));
+    else { const tk = TASKS.find(x => x.id === id); if (t.checked && tk) justDone = {id, text:tk.text, est:meta(tk).est};
+      set('done', id, Object.assign({}, S.done[id], {done:t.checked, at:Date.now()}, t.checked ? {} : {st:[]})); }
   }
-  if (t.id === 'start' && t.value) set('settings','',Object.assign({}, S.settings, {start:t.value}));
+  if (t.closest && t.closest('#obF') && ob && ob.step === 2){ obRead(); render(); return; }
+  if (t.id === 'begin' && t.value) set('settings','',Object.assign({}, S.settings, {begin:clampBegin(t.value, courseOf())}));
+  if (t.id === 'course' && t.value){ const b = clampBegin(S.settings.begin || nextMon(), t.value); set('settings','',Object.assign({}, S.settings, {course:t.value, start:anchorOf(t.value), begin:b})); }
   if (t.id === 'hours') set('settings','',Object.assign({}, S.settings, {hours:+t.value}));
 });
 document.addEventListener('click', e => {
@@ -1248,7 +1385,7 @@ function stepToggle(id, i, on){
   const m = meta(t), cur = Object.assign({}, S.done[id] || {}), st = m.st.slice(); st[i] = on;
   const all = st.every(Boolean);
   cur.st = st; cur.done = all; cur.at = Date.now();
-  if (all){ winId = id; if (S.plan.focus === id) S.plan = Object.assign({}, S.plan, {focus:null}); toast('완료했습니다. 다음 과제를 올렸습니다.', () => set('done', id, Object.assign({}, cur, {done:false, st:st.map((x,k)=>k===i?false:x)}))); }
+  if (all){ winId = id; justDone = {id, text:m.text, est:m.est}; if (S.plan.focus === id) S.plan = Object.assign({}, S.plan, {focus:null}); toast('완료했습니다. 다음 과제를 올렸습니다.', () => set('done', id, Object.assign({}, cur, {done:false, st:st.map((x,k)=>k===i?false:x)}))); }
   set('done', id, cur);
 }
 document.addEventListener('change', e => {
@@ -1261,6 +1398,10 @@ document.addEventListener('submit', e => {
     const id = f.dataset.addstep, cur = Object.assign({}, S.done[id] || {}); cur.cs = (cur.cs || []).concat(v); cur.done = false; set('done', id, cur); }
   if (f.id === 'diagF'){ e.preventDefault(); const d = {}; for (const s of SK) d[s.id] = +f.elements[s.id].value;
     set('settings', '', Object.assign({}, S.settings, {diag:d})); }
+  if (f.id === 'obF'){ e.preventDefault(); obRead(); const o = ob; ob = null;
+    const ns = Object.assign({}, S.settings, {track:o.track, course:o.course, start:anchorOf(o.course), begin:o.begin, hours:o.hours, diag:o.diag, v:3});
+    S.settings = ns; ns.wk = Math.max(bw(), curWk()); if (!UI.jobs) $('jFocus').value = o.track;
+    set('settings', '', ns); toast('계획을 만들었습니다. 오늘 할 일부터 시작하세요.'); scrollTo({top:0}); }
 }, true);
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-focus]'), sk = e.target.closest('[data-skill]');
@@ -1271,6 +1412,18 @@ document.addEventListener('click', e => {
   if (rs){ const id = rs.dataset.resched, cur = Object.assign({}, S.done[id] || {}); cur.due = today(); set('done', id, cur); toast('오늘 일정으로 옮겼습니다.'); }
   if (sp){ const id = sp.dataset.skip, prev = S.done[id], cur = Object.assign({}, prev || {}); cur.skip = true; set('done', id, cur); toast('건너뛰었습니다. 커리큘럼에서 다시 체크할 수 있습니다.', () => set('done', id, Object.assign({}, cur, {skip:false}))); }
   if (dm){ const k = dm.dataset.delms, v = S.ms[k]; set('ms', k, null); toast('일정을 지웠습니다.', () => set('ms', k, v)); }
+  const ob1 = e.target.closest('[data-ob]');
+  if (ob1){ obRead(); if (ob1.dataset.ob === 'next') ob.step = Math.min(3, ob.step+1); else ob.step = Math.max(1, ob.step-1); render(); }
+  const ql = e.target.closest('[data-ql]');
+  if (ql){ const h = +ql.dataset.ql, j = justDone || {text:'오늘 계획한 학습'}; justDone = null;
+    if (h > 0){ const k = 'l_'+Date.now(); set('log', k, {date:today(), h, note:j.text, at:Date.now()}); toast(fmtM(h*60)+' 기록했습니다.', () => set('log', k, null)); } else render(); }
+  const wa = e.target.closest('[data-wk-act]');
+  if (wa){ const w = curWk(), act = wa.dataset.wkAct, ns = Object.assign({}, S.settings, {wk:w});
+    if (act === 'move'){ const due = ymd((d => (d.setDate(d.getDate()+6), d))(wkStart(w))), late = lateTasks(w);
+      for (const t of late){ const v = Object.assign({}, S.done[t.id] || {}, {due}); S.done[t.id] = v; put('t_'+t.id, v); }
+      toast('밀린 과제 '+late.length+'개를 이번 주로 옮겼습니다.'); }
+    if (act === 'slip'){ ns.slip = (S.settings.slip || 0) + 1; toast('수료 뒤 일정을 1주 늦췄습니다.', () => set('settings', '', Object.assign({}, S.settings, {slip:(S.settings.slip||1)-1}))); }
+    set('settings', '', ns); }
   if (e.target.id === 'goMore'){ const {q} = queueList(curWk()); const m = q[0]; if (m){ const items = (S.plan.items||[]).slice(); m.steps.forEach((_,i) => { if (!m.st[i] && !items.includes(m.id+'#'+i)) items.push(m.id+'#'+i); });
     set('plan', '', Object.assign({}, S.plan, {items, extra:true})); } }
   const pops = [['bellB','bellPop'],['gearB','setPop']];
@@ -1284,14 +1437,44 @@ $('qAdd').addEventListener('submit', e => { e.preventDefault(); const v = $('qTe
   set('todo', 'c_'+Date.now(), {text:v, week:curWk(), done:false}); $('qText').value=''; });
 $('msForm').addEventListener('submit', e => { e.preventDefault(); const t = $('msT').value.trim(), d = $('msD').value; if (!t || !d) return;
   set('ms', 'm_'+Date.now(), {title:t, cat:$('msC').value, at:d}); $('msT').value=''; $('msD').value=''; });
-$('rediag').addEventListener('click', () => { $('setPop').hidden = true; set('settings', '', Object.assign({}, S.settings, {diag:null})); scrollTo({top:0}); });
+$('rediag').addEventListener('click', () => { $('setPop').hidden = true; S.lastDiag = S.settings.diag; set('settings', '', Object.assign({}, S.settings, {diag:null})); scrollTo({top:0}); });
+$('replan').addEventListener('click', () => { $('setPop').hidden = true; ob = null; const prev = S.settings;
+  set('settings', '', Object.assign({}, S.settings, {begin:null})); scrollTo({top:0}); toast('계획 설정을 다시 엽니다. 완료 기록은 그대로입니다.', () => set('settings', '', prev)); });
+/* ===== 설정 팝업과 백업 ===== */
+function renderSet(){
+  const c = courseOf(), an = anchorOf(c);
+  $('begin').value = S.settings.begin || ''; $('begin').min = an; $('begin').max = addD(an, (PRE-1)*7);
+  $('course').value = c; $('hours').value = String(S.settings.hours);
+  if (S.settings.begin){ const I = planInfo(c, S.settings.begin, S.settings.hours), e = wkStart(total()); e.setDate(e.getDate()-1);
+    $('setNote').textContent = '사전 준비 '+I.preN+'주 · 과정 '+md(parse(c))+'~'+md(I.cEnd)+' · 예상 완료 '+ymdK(e)+(slip() ? ' (수료 뒤 '+slip()+'주 늦춤)' : ''); }
+  else $('setNote').textContent = '';
+  $('bkAt').textContent = col ? ' · 계정 저장소에 자동 저장 중' : UI.bk ? ' · 마지막 '+new Date(UI.bk).toLocaleDateString('ko-KR') : ' · 아직 안 함';
+}
+let bkPend = null;
+$('bkOut').addEventListener('click', () => {
+  const data = {app:'robopath', v:1, at:new Date().toISOString(), data:{settings:S.settings, done:S.done, logs:S.logs, todos:S.todos, ms:S.ms}};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
+  a.download = 'robopath-backup-'+today()+'.json'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  UI.bk = Date.now(); uiSave(); $('bkMsg').textContent = '백업 파일을 내려받았습니다. 안전한 곳에 보관하세요.'; render(); });
+$('bkPick').addEventListener('click', () => $('bkIn').click());
+$('bkIn').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try{ const j = JSON.parse(await f.text()), d = j && j.data;
+    if (!j || j.app !== 'robopath' || !d || !d.settings) throw 0;
+    bkPend = d; const n = Object.keys(d.done||{}).length, l = Object.keys(d.logs||{}).length;
+    $('bkMsg').innerHTML = esc(new Date(j.at).toLocaleDateString('ko-KR'))+' 백업 · 완료 기록 '+n+'개 · 공부 기록 '+l+'개. 지금 설정과 같은 항목을 덮어씁니다. <button type="button" class="sm" id="bkApply">불러오기</button>';
+  }catch(err){ bkPend = null; $('bkMsg').textContent = 'RoboPath 백업 파일이 아닙니다.'; } });
+document.addEventListener('click', e => { if (e.target.id !== 'bkApply' || !bkPend) return; const d = bkPend; bkPend = null;
+  S.settings = Object.assign({}, d.settings, {v:3}); put('settings', S.settings);
+  for (const [k,v] of Object.entries(d.done || {})){ S.done[k] = v; put('t_'+k, v); }
+  for (const [g, o] of [['logs', S.logs], ['todos', S.todos], ['ms', S.ms]]) for (const [k,v] of Object.entries(d[g] || {})) if (/^[lcm]_/.test(k)){ o[k] = v; put(k, v); }
+  $('bkMsg').textContent = '백업을 불러왔습니다.'; render(); });
 /* live job search: claude.ai sample(webSearch) or Anthropic API key (other hosts) */
 const FOCUS = {sw:'로봇 소프트웨어 엔지니어 신입 또는 경력 무관 (ROS 2, C++/Python, 로봇 제어·자율주행·매니퓰레이터)', pai:'로봇 학습·피지컬 AI 엔지니어 (모방학습, 강화학습, VLA, 로봇 파운데이션 모델)', data:'로봇 학습 데이터·평가·MLOps·플랫폼 엔지니어'};
 const FIT = {now:['지금 지원 가능','f-now'], after:['과정 수료 후 지원','f-after'], later:['경력 쌓은 뒤','f-later']};
 let jFit = 'all', jAbort = null;
 const okUrl = u => typeof u === 'string' && /^https?:\/\//.test(u);
 function jobsRender(){
-  const J = UI.jobs; if (!J || !Array.isArray(J.list)){ $('jList').innerHTML=''; $('jFilter').hidden = true; $('jNote').hidden = true; return; }
+  const J = jCur(); if (!J || !Array.isArray(J.list)){ $('jList').innerHTML=''; $('jFilter').hidden = true; $('jNote').hidden = true; return; }
   const n = k => J.list.filter(j => j.fit === k).length;
   $('jFilter').hidden = false; $('jNote').hidden = false;
   $('jFilter').innerHTML = [['all','전체 '+J.list.length]].concat(Object.keys(FIT).map(k => [k, FIT[k][0]+' '+n(k)])).map(([k,t]) => '<button type="button" data-jfit="'+k+'" aria-pressed="'+(jFit===k)+'">'+esc(t)+'</button>').join('');
@@ -1310,7 +1493,7 @@ const getKey = () => { try{ return localStorage.getItem(AK) || ''; }catch(e){ re
 let jSample = null;
 function jPrompt(focus){
   return '오늘은 '+today()+'입니다. 웹 검색으로 지금 모집 중인 한국 채용 공고를 찾아 주세요.\n직무: '+FOCUS[focus]+'\n원티드, 사람인, 잡코리아, 로켓펀치, 리멤버와 회사 채용 페이지를 찾아보고, 마감이 지난 공고와 박사 전용 연구직은 빼 주세요. 최대 10개.\n\n'+
-    '지원자 계획: 주 15시간 독학 중. 2027년 6월 Physical AI 과정 수료 예정(ROS 2, SLAM·Nav2, MoveIt 2, 비전·LLM, 모방학습, 실물 로봇 미니 프로젝트). 2027년 하반기 C++, 모방학습 원리, 하이브리드 프로젝트. Python 개발 경험은 있으나 로봇·백엔드 실무 경력은 없음. 석사 없음.\n'+
+    '지원자 계획: 주 '+S.settings.hours+'시간 독학 중. '+(ce => ce.getFullYear()+'년 '+(ce.getMonth()+1)+'월')(parse(addD(courseOf(), COURSE_LEN)))+' Physical AI 과정 수료 예정(ROS 2, SLAM·Nav2, MoveIt 2, 비전·LLM, 모방학습, 실물 로봇 미니 프로젝트). 수료 뒤 C++ 제어 스택, 모방학습 원리, 하이브리드 프로젝트. Python 개발 경험은 있으나 로봇·백엔드 실무 경력은 없음. 석사 없음.\n'+
     'fit 기준: now = 경력 무관·신입이고 지금 기술로 지원 가능, after = 신입·주니어지만 ROS 2나 실물 로봇 경험이 필요해 과정 수료 뒤 지원, later = 경력 2년 이상이나 석사 이상 요구.\n\n'+
     '다른 말 없이 JSON 하나만 답하세요: {"jobs":[{"company":"회사","title":"공고 제목","location":"지역","career":"신입·경력 조건","deadline":"YYYY-MM-DD 또는 상시","must":["필수 기술"],"plus":["우대 기술"],"fit":"now|after|later","why":"이 지원자 기준 판단 한 문장, 존댓말","url":"공고 원문 https 주소"}]}\n검색에서 실제로 확인한 공고만 넣고, url은 검색 결과에 나온 그 공고 주소를 그대로 쓰세요.';
 }
@@ -1337,40 +1520,89 @@ async function apiSearch(prompt, signal){
   if (a < 0 || b < a) throw {code:'parse'};
   return JSON.parse(text.slice(a, b+1));
 }
+const isOA = k => !!k && !k.startsWith('sk-ant-');
+async function oaSearch(prompt, signal){
+  const key = getKey(); if (!key) throw {code:'no_key'};
+  const res = await fetch('https://api.openai.com/v1/responses', {method:'POST', signal, headers:{'content-type':'application/json', 'authorization':'Bearer '+key},
+    body:JSON.stringify({model:'gpt-5.5', tools:[{type:'web_search', user_location:{type:'approximate', country:'KR', timezone:'Asia/Seoul'}}], input:prompt})});
+  const r = await res.json().catch(() => ({}));
+  if (!res.ok) throw {status:res.status, message:(r.error && r.error.message) || '', quota:r.error && r.error.code === 'insufficient_quota'};
+  const text = (r.output || []).filter(o => o.type === 'message').flatMap(o => o.content || []).map(c => c.text || '').join('');
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  if (a < 0 || b < a) throw {code:'parse'};
+  return JSON.parse(text.slice(a, b+1));
+}
+/* 매주 월요일 클라우드에서 모아 저장소에 올리는 공고(jobs.json) */
+let AUTO = null;
+async function loadAuto(){
+  if (typeof claude !== 'undefined') return; /* claude.ai 안에서는 직접 검색 */
+  const raw = 'https://raw.githubusercontent.com/jaeuk-oh/robotics-roadmap/main/jobs.json';
+  for (const u of /^https?:$/.test(location.protocol) ? ['jobs.json', raw] : [raw]){
+    try{ const r = await fetch(u, {cache:'no-cache'}); if (!r.ok) continue; const j = await r.json(); if (j && j.focus && j.at){ AUTO = j; return; } }catch(e){}
+  }
+}
+function jCur(){
+  const f = $('jFocus').value, own = UI.jobs && UI.jobs.focus === f && Array.isArray(UI.jobs.list) ? UI.jobs : null;
+  const au = AUTO && Array.isArray(AUTO.focus[f]) ? {at:Date.parse(AUTO.at), focus:f, list:AUTO.focus[f], auto:true} : null;
+  return own && au ? (own.at >= au.at ? own : au) : own || au;
+}
+function jInfo(){
+  const J = jCur(); if (!J) return '';
+  const d = new Date(J.at), when = (d.getMonth()+1)+'/'+d.getDate();
+  return J.auto ? '매주 월요일 자동으로 모은 공고입니다 · '+when+' 기준. 바로 다시 찾으려면 공고 찾기를 누르세요.' : jLast();
+}
 function jMode(){
   const k = !!getKey();
   if (jSample){ $('jKeyBox').hidden = true; $('jGo').disabled = false; return; }
-  $('jKeyBox').hidden = false; $('jKeySum').textContent = k ? 'API 키 연결됨 · 바꾸기' : 'API 키 연결';
-  $('jGo').disabled = !k; if (!k) $('jKeyBox').open = true;
-  if (!k && !UI.jobs) $('jMsg').textContent = '검색하려면 아래에 Anthropic API 키를 넣어 주세요.';
+  $('jKeyBox').hidden = false; $('jKeySum').textContent = k ? (isOA(getKey()) ? 'OpenAI' : 'Anthropic')+' API 키 연결됨 · 바꾸기' : 'API 키 연결 (바로 다시 찾을 때만)';
+  $('jGo').disabled = !k; if (!k && !AUTO) $('jKeyBox').open = true;
+  if (!k && !UI.jobs && !AUTO) $('jMsg').textContent = '검색하려면 아래에 API 키를 넣어 주세요.';
 }
-if (UI.jobs) $('jMsg').textContent = '마지막 검색: '+new Date(UI.jobs.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+(($('jFocus').querySelector('[value="'+UI.jobs.focus+'"]')||{}).textContent||'');
-if (typeof claude === 'undefined') jMode(); else { $('jGo').disabled = true;
-  (async () => { try{ const sm = await claude.use('sample'), lim = sm && await sm.limits(); if (sm && lim && lim.webSearch) jSample = sm; }catch(e){} jMode(); })(); }
+const JWEEK = 7*864e5;
+const jNext = () => { const d = new Date(UI.jobs.at + JWEEK); return (d.getMonth()+1)+'/'+d.getDate(); };
+const jLast = () => '마지막 검색: '+new Date(UI.jobs.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+(($('jFocus').querySelector('[value="'+UI.jobs.focus+'"]')||{}).textContent||'')+' · '+jNext()+' 이후 이 페이지를 열면 자동으로 새로 찾습니다';
+if (UI.jobs){ $('jFocus').value = UI.jobs.focus; $('jMsg').textContent = jLast(); }
+$('jFocus').addEventListener('change', () => { jFit = 'all'; jobsRender(); $('jMsg').textContent = jInfo(); });
+/* 일주일에 한 번 자동 갱신: 직접 한 번 검색한 뒤부터, 검색 수단(claude.ai 또는 API 키)이 있을 때만 */
+function jAuto(){
+  const J = jCur(); if (J && J.auto && Date.now() - J.at < JWEEK + 864e5) return; /* 월요일 자동 수집이 새것이면 키를 쓰지 않음 */
+  if (!UI.jobs || Date.now() - UI.jobs.at < JWEEK || jAbort) return;
+  if (!jSample && !getKey()){ $('jMsg').textContent = '지난 검색이 7일 넘었습니다. API 키를 넣으면 새로 찾습니다.'; return; }
+  $('jFocus').value = UI.jobs.focus; $('jGo').dataset.auto = '1'; $('jGo').click();
+}
+(async () => {
+  await Promise.race([loadAuto(), new Promise(r => setTimeout(r, 4000))]);
+  if (AUTO){ if (!UI.jobs) $('jFocus').value = (S.settings.track && AUTO.focus[S.settings.track]) ? S.settings.track : $('jFocus').value; jobsRender(); $('jMsg').textContent = jInfo(); }
+  if (typeof claude !== 'undefined'){ $('jGo').disabled = true;
+    try{ const sm = await claude.use('sample'), lim = sm && await sm.limits(); if (sm && lim && lim.webSearch) jSample = sm; }catch(e){} }
+  jMode(); setTimeout(jAuto, 1500);
+})();
 $('jKeyForm').addEventListener('submit', e => { e.preventDefault(); const v = $('jKey').value.trim(); if (!v) return;
   try{ localStorage.setItem(AK, v); }catch(err){} $('jKey').value = ''; $('jKeyBox').open = false; jMode(); $('jMsg').textContent = 'API 키를 이 브라우저에 저장했습니다. 이제 공고를 찾을 수 있습니다.'; });
 $('jKeyDel').addEventListener('click', () => { try{ localStorage.removeItem(AK); }catch(err){} jMode(); $('jMsg').textContent = 'API 키를 지웠습니다.'; });
 $('jGo').addEventListener('click', async () => {
   const focus = $('jFocus').value; jAbort = new AbortController();
-  $('jGo').disabled = true; $('jStop').hidden = false; $('jMsg').textContent = '웹에서 공고를 찾는 중입니다. 1~2분쯤 걸릴 수 있습니다.';
+  const auto = $('jGo').dataset.auto === '1'; delete $('jGo').dataset.auto;
+  $('jGo').disabled = true; $('jStop').hidden = false; $('jMsg').textContent = (auto ? '지난 검색이 7일 넘어 자동으로 새로 찾고 있습니다. ' : '웹에서 공고를 찾는 중입니다. ')+'1~2분쯤 걸릴 수 있습니다.';
   try{
     const prompt = jPrompt(focus);
-    const r = jSample ? await jSample.json(prompt, {webSearch:true, signal:jAbort.signal, modelTier:'default'}) : await apiSearch(prompt, jAbort.signal);
+    const r = jSample ? await jSample.json(prompt, {webSearch:true, signal:jAbort.signal, modelTier:'default'}) : isOA(getKey()) ? await oaSearch(prompt, jAbort.signal) : await apiSearch(prompt, jAbort.signal);
     const list = (r && Array.isArray(r.jobs) ? r.jobs : []).filter(j => j && j.title).slice(0, 12);
     const ord = {now:0, after:1, later:2};
     list.sort((a,b) => (ord[a.fit]??3)-(ord[b.fit]??3) || String(a.deadline).localeCompare(String(b.deadline)));
     UI.jobs = {at:Date.now(), focus, list}; uiSave(); jFit = 'all'; jobsRender();
-    $('jMsg').textContent = list.length ? '공고 '+list.length+'개를 찾았습니다. 지원할 수 있는 시점별로 나눴습니다.' : '조건에 맞는 공고를 찾지 못했습니다. 다른 직무로 찾아보세요.';
+    $('jMsg').textContent = (list.length ? '공고 '+list.length+'개를 찾았습니다. 지원할 수 있는 시점별로 나눴습니다.' : '조건에 맞는 공고를 찾지 못했습니다. 다른 직무로 찾아보세요.')+' 다음 자동 갱신: '+jNext()+' 이후';
   }catch(e){
     const c = e && (e.code || e.status);
     $('jMsg').textContent = (e && e.name === 'AbortError') || (jAbort && jAbort.signal.aborted) ? '검색을 취소했습니다.'
       : c === 401 ? 'API 키가 맞지 않습니다. 키를 다시 넣어 주세요.'
       : c === 403 ? '이 API 키로는 웹 검색을 쓸 수 없습니다. 콘솔에서 웹 검색이 켜져 있는지 확인해 주세요.'
+      : e && e.quota ? 'API 크레딧이 부족합니다. 결제 설정이나 사용 한도를 확인해 주세요.'
       : c === 429 || c === 'rate_limited' ? '지금은 사용 한도에 걸렸습니다. 잠시 뒤 다시 눌러 주세요.'
-      : c === 529 || (c >= 500) ? 'Anthropic 서버가 바쁩니다. 잠시 뒤 다시 시도해 주세요.'
+      : c === 529 || (c >= 500) ? 'API 서버가 바쁩니다. 잠시 뒤 다시 시도해 주세요.'
       : c === 400 ? '요청이 거절됐습니다: '+(e.message || '알 수 없는 이유')
       : c === 'not_granted' ? 'Claude 사용 허락이 없어 검색하지 못했습니다.'
-      : c === 'refusal' ? 'Claude가 이 요청에 답하지 않았습니다. 다시 시도해 주세요.'
+      : c === 'refusal' ? 'AI가 이 요청에 답하지 않았습니다. 다시 시도해 주세요.'
       : c === 'parse' || e instanceof SyntaxError ? '검색은 했지만 결과를 읽지 못했습니다. 다시 눌러 주세요.'
       : c === 'no_key' ? '먼저 API 키를 넣어 주세요.'
       : '검색에 실패했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
@@ -1379,7 +1611,7 @@ $('jGo').addEventListener('click', async () => {
 });
 $('jStop').addEventListener('click', () => { if (jAbort) jAbort.abort(); });
 $('jFilter').addEventListener('click', e => { const b = e.target.closest('[data-jfit]'); if (b){ jFit = b.dataset.jfit; jobsRender(); } });
-$('jList').addEventListener('click', e => { const b = e.target.closest('[data-jadd]'); if (!b) return; const j = UI.jobs.list[+b.dataset.jadd]; if (!j) return;
+$('jList').addEventListener('click', e => { const b = e.target.closest('[data-jadd]'); if (!b) return; const J = jCur(), j = J && J.list[+b.dataset.jadd]; if (!j) return;
   const k = 'm_'+Date.now(); set('ms', k, {title:(j.company+' '+j.title).slice(0,80), cat:'서류', at:j.deadline+'T18:00'}); b.disabled = true; b.textContent = '일정에 넣었습니다';
   toast('지원 일정에 넣었습니다.', () => { set('ms', k, null); b.disabled = false; b.textContent = '마감일을 일정에 넣기'; }); });
 jobsRender();
